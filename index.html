@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Billiz — Les 4 Formations expliquées en détail</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',system-ui,sans-serif; background:#07070a; color:#f3f4f6; line-height:1.7; }
+  .container { max-width:1100px; margin:0 auto; padding:0 1.25rem; }
+
+  .hero { text-align:center; padding:4rem 1rem 2.5rem; background:radial-gradient(ellipse at 50% 0%, rgba(139,92,246,.08) 0%, transparent 60%); }
+  .hero .badge { display:inline-block; padding:.35rem 1.1rem; border-radius:99px; background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.2); font-size:.7rem; color:#a78bfa; font-weight:600; margin-bottom:1.25rem; letter-spacing:.08em; text-transform:uppercase; }
+  .hero h1 { font-size:clamp(1.8rem,4.5vw,2.8rem); font-weight:900; letter-spacing:-.03em; line-height:1.15; margin-bottom:.75rem; }
+  .hero h1 .g { background:linear-gradient(135deg,#a78bfa,#f59e0b); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero p { color:#9ca3af; max-width:640px; margin:0 auto 1.5rem; font-size:1rem; }
+  .hero .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.75rem; max-width:900px; margin:1.5rem auto 0; }
+  .hero .card { background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:1rem; text-align:left; }
+  .hero .card .ic { font-size:1.4rem; }
+  .hero .card .nm { font-size:.85rem; font-weight:700; margin-top:.35rem; }
+  .hero .card .tg { font-size:.7rem; color:#6b7280; }
+
+  nav.toc { position:sticky; top:0; z-index:50; background:rgba(7,7,10,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(255,255,255,.06); padding:.75rem 0; }
+  nav.toc .container { display:flex; gap:.5rem; overflow-x:auto; }
+  nav.toc a { color:#9ca3af; text-decoration:none; font-size:.8rem; font-weight:600; padding:.4rem .9rem; border-radius:99px; border:1px solid rgba(255,255,255,.08); white-space:nowrap; transition:.2s; }
+  nav.toc a:hover, nav.toc a.active { color:#fff; border-color:var(--fc,#10b981); background:rgba(255,255,255,.05); }
+
+  .formation { padding:3.5rem 0; border-bottom:1px solid rgba(255,255,255,.05); scroll-margin-top:70px; }
+  .formation-header { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+  .formation-icon { font-size:2.4rem; width:64px; height:64px; border-radius:16px; background:color-mix(in srgb, var(--fc) 12%, transparent); border:1px solid color-mix(in srgb, var(--fc) 30%, transparent); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .formation-tag { font-size:.7rem; color:var(--fc); font-weight:700; text-transform:uppercase; letter-spacing:.08em; margin-bottom:.15rem; }
+  .formation h2 { font-size:clamp(1.4rem,3vw,1.9rem); font-weight:800; letter-spacing:-.02em; }
+  .formation-intro { color:#9ca3af; font-size:.95rem; max-width:760px; margin-bottom:1rem; }
+  .formation-stats { display:flex; gap:1rem; flex-wrap:wrap; margin-bottom:2rem; }
+  .formation-stats span { font-size:.72rem; color:#6b7280; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.06); padding:.3rem .8rem; border-radius:99px; }
+
+  .module { margin-bottom:1.75rem; }
+  .module-title { font-size:.95rem; font-weight:800; color:#f3f4f6; padding:.6rem 1rem; background:rgba(255,255,255,.03); border-left:3px solid var(--fc,#10b981); border-radius:0 10px 10px 0; margin-bottom:.75rem; }
+  .module-icon { margin-right:.35rem; }
+  .lessons { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:.75rem; align-items:start; }
+  .lesson { background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.06); border-radius:14px; padding:1.1rem 1.25rem; transition:.25s; }
+  .lesson:hover { border-color:color-mix(in srgb, var(--fc) 40%, transparent); transform:translateY(-2px); }
+  .lesson-head { display:flex; gap:.7rem; margin-bottom:.5rem; }
+  .lesson-num { width:26px; height:26px; border-radius:8px; background:color-mix(in srgb, var(--fc) 15%, transparent); color:var(--fc); font-size:.7rem; font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .lesson-title { font-size:.88rem; font-weight:700; line-height:1.35; }
+  .lesson-badge { font-size:.65rem; color:#6b7280; margin-top:.15rem; }
+  .lesson-desc p { font-size:.78rem; color:#9ca3af; line-height:1.6; margin-bottom:.4rem; }
+  .lesson-quotes { margin-top:.6rem; border-top:1px solid rgba(255,255,255,.05); padding-top:.6rem; }
+  .lesson-quotes blockquote { font-size:.78rem; color:color-mix(in srgb, var(--fc) 70%, #9ca3af); font-style:italic; line-height:1.6; padding:.45rem .7rem; margin-bottom:.4rem; background:color-mix(in srgb, var(--fc) 5%, transparent); border-left:2px solid color-mix(in srgb, var(--fc) 40%, transparent); border-radius:0 8px 8px 0; }
+  .lesson-quotes blockquote::before { content:'“'; }
+
+  /* GUIDES */
+  .guides { margin-top:2.5rem; padding:1.5rem; background:rgba(59,130,246,.03); border:1px solid rgba(59,130,246,.15); border-radius:18px; }
+  .guides-header { display:flex; align-items:center; gap:.9rem; margin-bottom:.75rem; }
+  .guides-icon { font-size:1.6rem; width:52px; height:52px; border-radius:14px; background:rgba(59,130,246,.1); border:1px solid rgba(59,130,246,.25); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .guides-tag { font-size:.65rem; color:#93c5fd; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+  .guides h3 { font-size:1.15rem; font-weight:800; }
+  .guides-intro { font-size:.8rem; color:#9ca3af; max-width:720px; margin-bottom:1.25rem; }
+  .guides-grid { display:grid; grid-template-columns:1fr 1fr; gap:.75rem; }
+  .guide { background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); border-radius:14px; padding:1.15rem 1.25rem; }
+  .guide-title { font-size:.9rem; font-weight:800; color:#f3f4f6; margin-bottom:.25rem; }
+  .guide-module { font-size:.68rem; color:#93c5fd; font-weight:600; margin-bottom:.5rem; }
+  .guide-but { font-size:.78rem; color:#9ca3af; margin-bottom:.6rem; }
+  .guide-steps { margin:0 0 .6rem 1.1rem; padding:0; }
+  .guide-steps li { font-size:.78rem; color:#9ca3af; line-height:1.6; margin-bottom:.3rem; }
+  .guide-steps li.info { color:#c4b5fd; font-style:italic; list-style:none; margin-left:-1.1rem; }
+  .guide-why { font-size:.75rem; color:#6b7280; border-top:1px dashed rgba(255,255,255,.08); padding-top:.5rem; }
+  .guide-why strong { color:#9ca3af; }
+
+  /* EXERCICES */
+  .exercices { margin-top:2.5rem; padding:1.5rem; background:rgba(139,92,246,.03); border:1px solid rgba(139,92,246,.15); border-radius:18px; }
+  .exercices-header { display:flex; align-items:center; gap:.9rem; margin-bottom:.75rem; }
+  .exercices-icon { font-size:1.6rem; width:52px; height:52px; border-radius:14px; background:rgba(139,92,246,.1); border:1px solid rgba(139,92,246,.25); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .exercices-tag { font-size:.65rem; color:#a78bfa; font-weight:700; text-transform:uppercase; letter-spacing:.08em; }
+  .exercices h3 { font-size:1.15rem; font-weight:800; }
+  .exercices-intro { font-size:.8rem; color:#9ca3af; max-width:720px; margin-bottom:1.25rem; }
+  .exo-cycle { margin-bottom:1rem; }
+  .exo-cycle-title { font-size:.8rem; font-weight:800; color:#c4b5fd; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.5rem; }
+  details.exo { background:rgba(255,255,255,.02); border:1px solid rgba(255,255,255,.07); border-radius:12px; margin-bottom:.5rem; overflow:hidden; }
+  details.exo summary { cursor:pointer; padding:.8rem 1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; font-size:.82rem; font-weight:600; color:#f3f4f6; list-style:none; }
+  details.exo summary::-webkit-details-marker { display:none; }
+  details.exo summary:hover { background:rgba(255,255,255,.03); }
+  details.exo summary::after { content:'▾'; color:#6b7280; transition:.2s; }
+  details.exo[open] summary::after { transform:rotate(180deg); }
+  .exo-title { }
+  .exo-meta { font-size:.65rem; color:#6b7280; font-weight:500; white-space:nowrap; }
+  .exo-content { padding:0 1rem 1rem; }
+  .exo-content pre { font-family:'Inter',sans-serif; font-size:.78rem; color:#9ca3af; line-height:1.7; white-space:pre-wrap; word-wrap:break-word; background:rgba(0,0,0,.25); border-radius:10px; padding:1rem; }
+
+  footer { text-align:center; padding:2.5rem 1rem; color:#4b5563; font-size:.75rem; border-top:1px solid rgba(255,255,255,.05); }
+  footer a { color:#6b7280; }
+
+  @media(max-width:640px){
+    .lessons { grid-template-columns:1fr; }
+    .guides-grid { grid-template-columns:1fr; }
+    .hero { padding:3rem 1rem 2rem; }
+    details.exo summary { flex-direction:column; align-items:flex-start; gap:.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="container">
+    <div class="badge">📚 Analyse des formations</div>
+    <h1>Billiz — Les <span class="g">4 Formations</span><br>expliquées en détail</h1>
+    <p>Analyse complète et structurée des 4 formations payantes de Billiz : leur structure, leurs leçons, ce qu'on y apprend réellement, les citations clés — et les exercices pratiques de chaque leçon. Basé sur le contenu intégral des formations.</p>
+    <div class="cards">
+      <div class="card"><div class="ic">🎩</div><div class="nm">Code de triche : Éloquence</div><div class="tg">Communication & Persuasion</div></div>
+      <div class="card"><div class="ic">💙</div><div class="nm">PASSION BLUE-PRINT</div><div class="tg">Business passionné</div></div>
+      <div class="card"><div class="ic">👑</div><div class="nm">CEO ARMY (100K CONCEPT)</div><div class="tg">Business avancé</div></div>
+      <div class="card"><div class="ic">🎖️</div><div class="nm">Business Army</div><div class="tg">Mentorat & philosophie</div></div>
+    </div>
+  </div>
+</div>
+
+<nav class="toc">
+  <div class="container">
+    <a href="#Code de triche : Éloquence">🎩 Éloquence</a>
+    <a href="#PASSION BLUE-PRINT">💙 Passion Blue-Print</a>
+    <a href="#CEO ARMY (100K CONCEPT)">👑 CEO Army</a>
+    <a href="#Business Army">🎖️ Business Army</a>
+  </div>
+</nav>
+
+<div class="container">
+
+    <section class="formation" id="persuasion101728893" style="--fc:#8b5cf6">
+      <div class="formation-header">
+        <div class="formation-icon">🎩</div>
+        <div>
+          <div class="formation-tag">Communication &amp; Persuasion</div>
+          <h2>Code de triche : Éloquence</h2>
+        </div>
+      </div>
+      <p class="formation-intro">La formation de Billiz sur l&#x27;éloquence, la persuasion et la communication. 4 cycles : posture mentale, psychologie interne, manipulation, techniques de communication. Une méthode complète pour maîtriser l&#x27;art de convaincre et d&#x27;influencer.</p>
+      <div class="formation-stats">
+        <span>4 blocs</span>
+        <span>10 leçons</span>
+        <span>112K caractères de contenu</span>
+      </div>
+      
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Cycle 1 : Posture Mentale</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">1- Module 1 : SOMMAIRE &amp; INTRODUCTION</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>☄️ CYCLE : MODULE : SOMMAIRE ET PRÉSENTATION Bienvenue dans le programme Code de triche : Éloquence Ce programme est conçu pour provoquer un changement puissant dans ton charisme et ta manière d’impacter les autres.</p><p>Pour cela, plusieurs outils vont être abordés, à travers des exercices pratiques et des explications autour de la psychologie humaine.</p><p>Tu vas traverser Cycles , comprenant différents Modules qui vont aborder les points essentiels à comprendre pour réellement atteindre un haut niveau d’éloquence en toute situation.</p><p>Il est très important que tu respectes l’ordre de diffusion des Cycles et modules, afin de tirer le maximum de profit de ces enseignements.</p></div>
+              <div class="lesson-quotes"><blockquote>convaincre n&#x27;importe qui de faire n&#x27;importe quoi</blockquote><blockquote>La plupart de ces connaissances sont issues de recherches psychologiques poussées, mais également à l’opposé de tout ce que tu as pu entendre sur la persuasion</blockquote><blockquote>Pour maîtriser la manipulation et l’influence, il va falloir provoquer une introspection mentale, pour comprendre les ficelles de la propre psychologie de l’élève</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">1- Module 2 : POSTURE MENTALE</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>☄🎩 CYCLE : MODULE : LA POSTURE MENTALE Avant d&#x27;aller plus loin dans cette formation, prends un moment pour réfléchir à quelques questions essentielles.</p><p>🚨 Je te conseille vivement de noter tes réponses à la main dans un carnet dédié à ta progression au sein du « CODE DE TRICHE ».</p><p>Écrire à la main, plutôt que sur un clavier, permet d&#x27;engager bien plus de circuits neuronaux, ce qui améliore ta concentration et la rétention d&#x27;informations.</p><p>👉 À TOI DE JOUER : Pourquoi ai-je choisi de suivre cette formation ?</p></div>
+              <div class="lesson-quotes"><blockquote>Il est crucial que tu clarifies dès maintenant ce que tu veux retirer de cette formation, car c&#x27;est cette clarté qui mobilisera toutes tes ressources mentales et émotionnelles pour atteindre tes objectifs.</blockquote><blockquote>tu n&#x27;utiliseras qu&#x27;une fraction de ton potentiel. Mais si tu te dis : « Ces techniques vont transformer ma vie et m’aider à obtenir tout ce que je désire</blockquote><blockquote>Si tu suis cette formation distraitement, en répondant à des messages ou en la considérant avec scepticisme, tu risques de passer à côté des véritables opportunités qu’elle offre…</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">1- Module 3 : CHARISME &amp; ÉMOTIONS</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>🫥 CYCLE : MODULE : CHARISME &amp; ÉMOTIONS Il existe une idée largement répandue selon laquelle le charisme et l&#x27;éloquence sont des choses que l&#x27;on ne sait pas expliquer.</p><p>📝 Ces attributs reposent sur un principe fondamental : l&#x27;impact émotionnel .</p><p>Le charisme, c’est la capacité à toucher les autres émotionnellement, à créer des connexions fortes et à influencer les décisions à travers cette connexion.</p><p>🧠 Les recherches modernes en psychologie et neurosciences confirment que les émotions sont la base de nos décisions .</p></div>
+              <div class="lesson-quotes"><blockquote>Oh Wow, Beaucoup de personnes pensent cela</blockquote><blockquote>. Et tu pourras le ( ou souvent la ) regarder en te demandant</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">1- Module 4 : ANALYSE TRANSACTIONNELLE</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>📣 CYCLE : MODULE : ANALYSE TRANSACTIONNELLE La compréhension des sciences du comportement, peut transformer non seulement la façon dont tu communiques, mais aussi la manière dont tu influences les autres.</p><p>Ces disciplines fournissent des outils puissants pour décrypter les interactions humaines, comprendre les motivations profondes, et influencer efficacement les comportements.</p><p>En maîtrisant ces concepts, tu seras capable d’ anticiper et de modeler les dynamiques sociales pour obtenir les résultats souhaités.</p><p>CONTRÔLER LES INTERACTIONS SOCIALES 🧠 L&#x27;analyse transactionnelle permet de comprendre les transactions entre les individus sur un plan émotionnel et psychologique.</p></div>
+              <div class="lesson-quotes"><blockquote>Je te remercie vraiment pour ton soutien, ça me fait plaisir que tu sois là. J’aimerais essayer de gérer cette tâche par moi-même pour voir comment je m’en sors. Si j’ai besoin d’aide, je n’hésiterai pas à te demander. Ton soutien est toujours apprécié.</blockquote><blockquote>Je comprends que les procédures sont importantes et je les respecte. Je me demandais si nous pouvions discuter de certaines de mes méthodes. J’ai quelques idées qui pourraient améliorer l&#x27;efficacité tout en respectant les directives que tu as établies. Ton avis est important pour moi.</blockquote><blockquote>Comme tu dis toujours, l&#x27;efficacité est ce qu&#x27;il y a de plus important et j&#x27;ai remarqué que cette manière de travailler me permettait d&#x27;être beaucoup plus efficace dans mon organisation.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">1- Module 5 : LES BIAIS COGNITIFS</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>💨 CYCLE : MODULE : LES BIAIS COGNITIFS Les biais cognitifs sont des raccourcis mentaux que notre cerveau utilise pour traiter l&#x27;information.</p><p>Ils influencent profondément notre comportement et nos décisions quotidiennes, souvent sans que nous en soyons conscients.</p><p>Parmi les travaux les plus influents sur ce sujet, ceux de Robert Cialdini , largement documentés dans son livre Influence et Manipulation , sont incontournables.</p><p>] Cialdini a mis en lumière comment ces biais sont exploités de manière subtile mais puissante dans les domaines de la persuasion et de l&#x27;influence.</p></div>
+              <div class="lesson-quotes"><blockquote>en disant que c&#x27;est un geste supplémentaire, il montre un acte de sympathie qui nous laisse penser qu&#x27;il nous considère plus qu&#x27;un</blockquote><blockquote>Oui, je reconnais que c&#x27;est incohérent, effectivement.</blockquote><blockquote>Je ne sais pas, fin, c&#x27;est juste pas possible quoi</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Cycle 2 : Psychologie et Attitude Interne</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">2- Module 1 : CONTRÔLER SON CORPS</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>🦾 CYCLE : MODULE : CONTRÔLER SON CORPS Le charisme n’est pas seulement une question de mots, mais de présence physique .</p><p>Avant même de parler, ta posture, ton attitude et ton langage corporel communiquent qui tu es.</p><p>Être un homme en qui l&#x27;on a raison d’avoir confiance se manifeste d’abord par la maîtrise de ton corps .</p><p>Les gens ne suivent pas uniquement des idées, ils suivent des individus qui incarnent la confiance et la force intérieure.</p></div>
+              <div class="lesson-quotes"><blockquote>Appliqué au charisme et à la confiance en soi, l’effet Pygmalion montre que plus tu crois en ta capacité à réussir , plus les autres percevront cette confiance en toi et seront influencés par ta présence.</blockquote><blockquote>Les gens ne suivent pas uniquement des idées, ils suivent des individus qui incarnent la confiance et la force intérieure.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">2- Module 2 : CONTRÔLER SON CERVEAU</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>🎱 CYCLE : MODULE : CONTRÔLER SON CERVEAU Le charisme n’est pas seulement une question de posture et de présence physique.</p><p>Il prend aussi racine dans ton cerveau , dans la manière dont tu perçois le monde qui t&#x27;entoure et dans la gestion de ton énergie mentale .</p><p>Le contrôle de ton cerveau et de tes perceptions peut littéralement transformer ta vie, car ce que tu perçois affecte ce que tu ressens, ce que tu décides et, in fine, la qualité de toutes tes interactions.</p><p>Nous avons aborder la façon de te percevoir toi même, tes qualités et tes capacités.</p></div>
+              <div class="lesson-quotes"><blockquote>🎱 CYCLE : MODULE : CONTRÔLER SON CERVEAU Le charisme n’est pas seulement une question de posture et de présence physique.</blockquote><blockquote>Maintenant, il est aussi question de comment tu perçois ton environnement, tes activités, l’impact de tout ce qu’il y a autour de toi et que tu penses ne pas pouvoir maitriser.</blockquote><blockquote>Une étude fascinante conduite par Ellen Langer , psychologue de l&#x27;Université de Harvard, a montré comment le changement de perception peut influencer la santé physique et la performance.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">2- Module 3 : PROGRAMMATION NEURO-LINGUISTIQUE</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>🧙‍♂️ CYCLE : MODULE : PROGRAMMATION NEURO LINGUISTIQUE PROGRAMMATION NEURO-LINGUISTIQUE (PNL) La Programmation Neuro-Linguistique (PNL) a été créée dans les années par deux hommes : Richard Bandler , un mathématicien et étudiant en psychologie, et John Grinder , un professeur de linguistique à l’Université de Californie, Santa Cruz.</p><p>Leur objectif initial était de comprendre et modéliser l&#x27;excellence humaine , en identifiant les schémas de pensée, de comportement et de communication qui conduisent à la réussite dans divers domaines.</p><p>Bandler et Grinder cherchaient à comprendre comment certaines personnes excellaient dans des domaines complexes , comme la thérapie ou la communication, tandis que d’autres rencontraient des difficultés malgré leurs compétences techniques.</p><p>Leur hypothèse était simple : les personnes qui réussissent de manière exceptionnelle partagent des schémas comportementaux et cognitifs spécifiques , et en modélisant ces schémas, il serait possible de les reproduire chez d&#x27;autres individus.</p></div>
+              <div class="lesson-quotes"><blockquote>Chaque fois que tu te retrouves dans une situation où tu as besoin de charisme et de confiance, utilise cet ancrage physique pour instantanément changer d&#x27;état et renforcer ton assurance.</blockquote><blockquote>La PNL propose que le langage influence nos schémas mentaux et peut donc être utilisé pour changer nos comportements.</blockquote><blockquote>Ce simple changement de posture et de focus a instantanément transformé sa croyance sur sa capacité à réussir, et lorsqu&#x27;elle a exécuté la présentation quelques minutes plus tard, elle l&#x27;a fait avec une confiance qu&#x27;elle ne pensait pas avoir.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Cycle 3 : Manipulation et Interactions</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">3- Module 1 : MANIPULATION &amp; INTERACTIONS</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>💥 MODULE : MANIPULATION &amp; INTERACTION VIDEO : LANGUAGE CORPOREL VIDEO : UTILISATION DE LA VOIX VIDEO : ATTITUDE VIDEO : EYE CONTACT ET SILENCE VIDEO : POUVOIR S&#x27;ÉTENDRE VIDEO : EXIGER ET IMPOSER SON POINT DE VUE VIDEO : VIOLENCE VIDEO : GALANTERIE ET ATTITUDE TRADITIONNELLE VIDEO : BESOINS HUMAINS ET ÊTRE ESSENTIEL EXERCICES POUR CE CYCLE Chaque jour, pratiquer la lecture d’un livre en incarnant l’auteur à haute voix pour entrainer son articulation et son éloquence, ne pas hésiter à exagérer l’articulation pour entrainer des mouvements amples de la mâchoire.</p><p>Également, Pour réellement comprendre l&#x27;impact des biais cognitifs dans ta vie quotidienne, il est crucial de passer à la pratique.</p><p>Voici les exercices pratiques que tu vas devoir mettre en place pour expérimenter les biais cognitifs, en prenant conscience de leur influence et en testant leur application dans tes interactions.</p><p>Tu vas devoir, pour pouvoir passer au cycle suivant, mettre en application ces biais cognitifs dans ta vie avec une ou plusieurs personnes, sans qu&#x27;ils soient mis au courant.</p></div>
+              <div class="lesson-quotes"><blockquote>⏳ Objectif : Observer l’effet du biais de rareté sur la prise de décision rapide. Exercice : Choisis un contexte (exemple : proposer une invitation à un événement, ou une offre) et annonce que l&#x27;opportunité est limitée en nombre (</blockquote><blockquote>💼 Objectif : Tester l&#x27;impact du biais d&#x27;autorité en te positionnant comme une figure d’expertise. Exercice : Lors de discussions ou de présentations, mentionne subtilement des sources d’autorité ou des qualifications (exemple :</blockquote><blockquote>Dis-moi, j&#x27;en parlais avec des amis et je voulais savoir ce que tu pensais de X..</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Cycle 4 : Techniques de Communication</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">4- Module 1 : TECHNIQUES DE COMMUNICATION</div>
+                  <div class="lesson-badge">📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>💥 CYCLE : MANIPULATION &amp; INTERACTION Liste de biais cognitifs, avec la manière de les appliquer : Liste VIDEO : ÉLITISME PAR LA LANGUE VIDEO : QUESTIONS HYPOTHÉTIQUES VIDEO : INTERNE/EXTERNE - ATTIRÉ/REPOUSSÉ VIDEO : INTERPRÉTATION DU MONDE VIDEO : L&#x27;ILLUSION DU CHOIX VIDEO : LA PROJECTION ÉMOTIONNELLE VIDEO : POSTURE DE NÉGOCIATION</p></div>
+              
+            </div></div>
+        </div>
+      
+    <div class="guides">
+      <div class="guides-header">
+        <div class="guides-icon">🛠️</div>
+        <div>
+          <div class="guides-tag">GUIDES PRATIQUES</div>
+          <h3>Comment faire ? — Les techniques pas à pas</h3>
+        </div>
+      </div>
+      <p class="guides-intro">Chaque technique de la formation expliquée étape par étape : le mirror gazing, l'ancrage PNL, l'analyse transactionnelle, l'effet de cadrage... Suivez la méthode, dans l'ordre.</p>
+      <div class="guides-grid">
+        <div class="guide">
+          <div class="guide-title">🪞 MIRROR GAZING — S&#x27;ancrer un comportement face au miroir</div>
+          <div class="guide-module">📌 Cycle 1 — Posture mentale</div>
+          <div class="guide-but"><strong>But :</strong> Incarner physiquement un changement (confiance, éloquence, posture) pour que le cerveau l&#x27;intègre comme réel.</div>
+          <ol class="guide-steps"><li>1. Choisis le comportement que tu veux ancrer (ex. : me tenir avec confiance, parler posément).</li><li>2. Tiens-toi debout face à un miroir, à distance de bras.</li><li>3. Regarde-toi **directement dans les yeux**, sans détourner le regard.</li><li>4. Adopte **la posture et l&#x27;attitude** que tu veux ancrer : épaules redressées, menton haut, regard stable.</li><li>5. Maintiens ce contact visuel avec toi-même pendant 1 à 2 minutes.</li><li>6. Pendant ce temps, **dis-toi** (à voix haute ou mentalement) la réalité que tu veux installer : « Quand les gens me regardent, ils voient un homme qui se tient avec confiance. »</li><li>7. Répète chaque jour, idéalement le matin. ---</li></ol>
+          <div class="guide-why"><strong>Pourquoi ça marche :</strong> ton cerveau ne distingue pas une perception d&#x27;une réalité objective. En te voyant incarner le comportement, il l&#x27;assimile comme une donnée réelle — bien plus fort que de simples bonnes résolutions.</div>
+        </div>
+        <div class="guide">
+          <div class="guide-title">⚓ ANCRER UNE HABITUDE — Associer l&#x27;action à une émotion positive</div>
+          <div class="guide-module">📌 Cycle 1 — Posture mentale (étude Dr Phillippa Lally, UCL)</div>
+          <div class="guide-but"><strong>But :</strong> Rendre une habitude durable en la branchant sur le système de récompense du cerveau.</div>
+          <ol class="guide-steps"><li>1. Choisis l&#x27;habitude à ancrer (ex. : boire de l&#x27;eau au réveil, méditer, lire).</li><li>2. Au moment où tu l&#x27;accomplis, **prends une pause de 10 secondes**.</li><li>3. **Ressens pleinement** la satisfaction de l&#x27;avoir fait : le bien-être, la fraîcheur, la fierté.</li><li>4. Associe mentalement cette émotion positive à l&#x27;acte (« ce geste me fait du bien »).</li><li>5. Répète chaque jour — l&#x27;émotion renforce l&#x27;habitude à chaque répétition. ---</li></ol>
+          <div class="guide-why"><strong>Pourquoi ça marche :</strong> l&#x27;étude de l&#x27;UCL a montré que les participants qui associaient leur nouvelle habitude à un sentiment de bien-être la conservaient durablement. Plus l&#x27;émotion positive est forte, plus l&#x27;ancrage est profond. La répétition mécanique seule ne suffit pas.</div>
+        </div>
+        <div class="guide">
+          <div class="guide-title">🌟 LE CHARISME — Déclencher une émotion chez l&#x27;autre</div>
+          <div class="guide-module">📌 Cycle 1 — Charisme &amp; émotions (études Damasio, Kahneman)</div>
+          <div class="guide-but"><strong>But :</strong> Comprendre que le charisme = résonance émotionnelle, pas complexité d&#x27;idées.</div>
+          <ol class="guide-steps"><li>1. **Les mots** que tu emploies (choisis-les pour leur charge émotionnelle, pas leur précision).</li><li>2. **La tonalité de ta voix** (varie, ralentis sur les phrases importantes).</li><li>3. **La qualité de tes silences** (un silence maîtrisé crée de la tension et de l&#x27;attention).</li><li>4. **Ta posture physique** (ouverte, ancrée).</li><li>5. **Les histoires que tu racontes** (l&#x27;émotion passe par le récit, pas par les chiffres).</li><li>6. **L&#x27;engagement que tu crées** dans tes histoires (fais participer, pose des questions).</li><li>7. **La connexion** que tu crées avec ton auditeur.</li><li>8. **Le résultat pour lui** : qu&#x27;a-t-il gagné à t&#x27;écouter ? ---</li></ol>
+          <div class="guide-why"><strong>Pourquoi ça marche :</strong> les émotions guident la majorité de nos décisions (Damasio). Chaque émotion crée un « marqueur somatique » — un signal corporel qui oriente nos choix. Parler aux émotions, c&#x27;est parler au système limbique, qui réagit plus vite que la logique.</div>
+        </div>
+        <div class="guide">
+          <div class="guide-title">🧑‍🤝‍🧑 ANALYSE TRANSACTIONNELLE — Repérer les 3 rôles (Parent, Adulte, Enfant)</div>
+          <div class="guide-module">📌 Cycle 1 — Analyse transactionnelle</div>
+          <div class="guide-but"><strong>But :</strong> Décoder chaque interaction comme une « transaction » entre 3 rôles inconscients, et guider l&#x27;autre vers le rôle Adulte.</div>
+          <ol class="guide-steps"><li>1. Pendant une conversation, **identifie dans quel rôle est ton interlocuteur** (ex. : colère soudaine = Enfant ; ton moralisateur = Parent).</li><li>2. Identifie aussi **ton propre rôle** — c&#x27;est le plus difficile.</li><li>3. Si l&#x27;autre est en **Enfant** (bloqué, émotif) : passe en **Parent rassurant** pour le sécuriser, puis ramène-le vers l&#x27;**Adulte** en posant une question factuelle.</li><li>4. Si l&#x27;autre est en **Parent** (autoritaire) : ne réponds pas en Enfant rebelle ; reste en **Adulte** — il ajustera son comportement pour te rejoindre.</li><li>5. En conflit : ne prends jamais l&#x27;attaque personnellement. Redirige l&#x27;énergie vers une résolution factuelle. ---</li></ol>
+          <div class="guide-why"><strong>Pourquoi ça marche :</strong> un conflit est souvent une transaction mal alignée (ex. : un Enfant rebelle face à une figure perçue comme parentale). En changeant ton rôle, tu changes la dynamique entière.</div>
+        </div>
+        <div class="guide">
+          <div class="guide-title">🧲 LES DRIVERS — Les 5 moteurs psychologiques qui poussent à agir</div>
+          <div class="guide-module">📌 Cycle 1 — Analyse transactionnelle (+ PDF Liste des Drivers)</div>
+          <div class="guide-but"><strong>But :</strong> Identifier ce qui motive réellement une personne pour adapter ton discours.</div>
+          <ol class="guide-steps"><li>1. Observe les comportements répétés de la personne (ce qu&#x27;elle valorise, ce qui la stresse).</li><li>2. Déduis son driver dominant.</li><li>3. **Adapte ton discours** pour activer ce levier émotionnel — sans qu&#x27;elle se sente manipulée.</li><li>4. L&#x27;influence devient « bienveillante » : l&#x27;autre croit décider seul. ---</li></ol>
+          
+        </div>
+        <div class="guide">
+          <div class="guide-title">🖼️ L&#x27;EFFET DE CADRAGE — Présenter pour orienter la décision</div>
+          <div class="guide-module">📌 Cycle 2 — Contrôler son cerveau (étude Kahneman)</div>
+          <div class="guide-but"><strong>But :</strong> La manière dont on présente une information change la réaction, même si le fond est identique.</div>
+          <ol class="guide-steps"><li>1. Identifie l&#x27;information à transmettre.</li><li>2. Formule-la **en termes de gain** (ce qu&#x27;on gagne) plutôt que de perte, quand tu veux de l&#x27;adhésion.</li><li>3. Formule-la **en termes de coût/perte** quand tu veux créer un déclic ou une urgence.</li><li>4. Reste factuel : le cadrage change la perception, jamais la vérité. ---</li></ol>
+          
+        </div>
+        <div class="guide">
+          <div class="guide-title">🧘 L&#x27;ÉNERGIE — Les 3 piliers physiques (étude Harvard)</div>
+          <div class="guide-module">📌 Cycle 2 — Contrôler son cerveau</div>
+          <div class="guide-but"><strong>But :</strong> L&#x27;énergie est le socle de la concentration et du charisme perçu.</div>
+          <ol class="guide-steps"><li>1. **Méditation 10 min/jour** : clarifie l&#x27;esprit, améliore la concentration et le contrôle émotionnel.</li><li>2. **Exposition à la lumière naturelle chaque jour** : la lumière du soleil est une source d&#x27;énergie majeure via les mitochondries. Évite de te cacher du soleil en permanence.</li><li>3. **Sommeil 7-8 h** : routine du coucher sans écrans, arrête de manger 2-3 h avant de dormir. ---</li></ol>
+          <div class="guide-why"><strong>Pourquoi ça marche :</strong> l&#x27;étude Harvard a montré que 24 h de privation de sommeil = performances cognitives proches de l&#x27;ivresse : 68 % moins concentré, perçu comme moins compétent et moins charismatique.</div>
+        </div>
+        <div class="guide">
+          <div class="guide-title">🔗 ANCRAGE PNL — Déclencher la confiance à volonté</div>
+          <div class="guide-module">📌 Cycle 2 — PNL (Bandler &amp; Grinder)</div>
+          <div class="guide-but"><strong>But :</strong> Associer un geste physique à un état émotionnel fort pour le rappeler instantanément.</div>
+          <ol class="guide-steps"><li>1. **Souviens-toi** d&#x27;un moment où tu t&#x27;es senti extrêmement confiant (réussite, moment d&#x27;invincibilité).</li><li>2. **Visualise-le intensément** et plonge dans les émotions de ce moment.</li><li>3. **Crée ton ancrage** : pendant que tu ressens cette confiance, fais un geste physique précis — serrer le poing, toucher ta clavicule, pincer ton lobe.</li><li>4. **Répète régulièrement** pour renforcer l&#x27;association geste → émotion.</li><li>5. **En situation** (réunion, discours, rendez-vous) : utilise ton geste-ancrage pour changer d&#x27;état instantanément. ---</li></ol>
+          
+        </div>
+        <div class="guide">
+          <div class="guide-title">📋 MODÉLISATION — Copier les schémas des meilleurs (Tony Robbins)</div>
+          <div class="guide-module">📌 Cycle 2 — PNL</div>
+          <div class="guide-but"><strong>But :</strong> Reproduire les systèmes (croyances + actions) de ceux qui réussissent pour obtenir leurs résultats.</div>
+          <ol class="guide-steps"><li>1. **Observe** un expert de ton domaine.</li><li>2. Identifie ses **comportements clés** : routines matinales, respiration consciente, méditation, visualisation positive, journal d&#x27;analyse.</li><li>3. Identifie ses **croyances** (ex. : « garder le calme face à l&#x27;incertitude est essentiel »).</li><li>4. **Réplique ces systèmes** dans ta vie quotidienne.</li><li>5. **Tiens un journal** de tes réactions pour ajuster.</li><li class="info">Le principe :** nous sommes des systèmes, et le résultat d&#x27;autres systèmes. En reproduisant les schémas, on reproduit les résultats.</li></ol>
+          
+        </div>
+        <div class="guide">
+          <div class="guide-title">🧠 LES BIAIS COGNITIFS — Les repérer pour ne pas se faire influencer (et influencer)</div>
+          <div class="guide-module">📌 Cycle 1 (biais) + Cycle 4 (liste des 50 biais)</div>
+          <div class="guide-but"><strong>But :</strong> Les biais ne sont pas « mauvais » — il faut simplement s&#x27;en rendre compte pour garder nos moyens lors des décisions.</div>
+          <ol class="guide-steps"><li>1. Lis la liste des 50 biais une première fois (fichier PDF).</li><li>2. **Choisis-en UN seul**.</li><li>3. Porte toute ta concentration sur lui pendant quelques jours pour **le repérer dans la vie réelle**.</li><li>4. Quand tu le constates en situation (business ou quotidien), **tu t&#x27;en souviendras par une histoire personnelle** — c&#x27;est la meilleure mémorisation.</li><li>5. Passe au biais suivant.</li><li class="info">Exemple :** biais n°1 « Tendance à la sur-réponse à la récompense » — une entreprise offre des réductions fortes pour inciter à acheter vite ; un enfant range sa chambre si on lui promet une récompense. Une fois repéré, tu n&#x27;achètes plus sous l&#x27;effet de l&#x27;incitation sans le voir.</li></ol>
+          
+        </div></div>
+    </div>
+    <div class="exercices">
+      <div class="exercices-header">
+        <div class="exercices-icon">📄</div>
+        <div>
+          <div class="exercices-tag">RESSOURCES COMPLÉMENTAIRES</div>
+          <h3>Exercices & fichiers des leçons</h3>
+        </div>
+      </div>
+      <p class="exercices-intro">Les exercices pratiques fournis avec la formation — à télécharger ou consulter directement. Cliquez sur un exercice pour déplier son contenu complet.</p>
+      
+        <div class="exo-cycle">
+          <div class="exo-cycle-title">Cycle 1</div>
+          
+            <details class="exo">
+              <summary><span class="exo-title">ListeDriverCycle 1-Module4</span><span class="exo-meta">1857 caractères</span></summary>
+              <div class="exo-content"><pre>Drivers
+1
+Drivers
+Driver = Motivation
+émotionnelles
+Description
+Levier
+Besoin de
+reconnaissance
+Pousse les individus à chercher
+à être validés et appréciés par
+leur entourage.
+Compliments authentiques et
+feedback positif
+Besoin de contrôle
+Fort désir de maîtriser son
+environnement et de prendre
+des décisions.
+Offrir des choix et des
+responsabilités
+Peur de l&#x27;échec
+Angoisse de ne pas réussir,
+pouvant paralyser ou motiver à
+surperformer.
+Créer un cadre sécurisé et
+valoriser les progrès
+Désir d&#x27;appartenance
+Besoin d&#x27;appartenir à un
+groupe, d&#x27;être accepté et
+intégré socialement.
+Intégration dans des projets
+collaboratifs
+Recherche d&#x27;approbation
+Pousse à agir pour obtenir
+l&#x27;approbation des figures
+d&#x27;autorité ou influentes.
+Donner des signes clairs
+d&#x27;acceptation
+Besoin de sécurité
+Recherche de stabilité et
+tendance à éviter les risques.
+Fournir des garanties et des
+plans clairs
+Besoin d&#x27;autonomie
+Fort besoin d&#x27;indépendance
+dans les choix et la manière de
+travailler.
+Encourager la prise
+d&#x27;initiative
+Désir d&#x27;accomplissement
+Recherche de réussite,
+d&#x27;atteinte d&#x27;objectifs ambitieux
+et de performance.
+Fixer des objectifs ambitieux
+et fournir un feedback
+régulier
+Curiosité et désir
+d&#x27;apprentissage
+Recherche de nouvelles
+informations et compréhension
+de sujets complexes.
+Fournir des défis intellectuels
+ou des informations
+stimulantes
+Besoin d&#x27;être utile ou de
+servir une cause
+Recherche de sens au travail et
+besoin de se sentir utile.
+Montrer l&#x27;impact de leurs
+actions sur le collectif ou la
+société
+Drivers
+2
+Besoin de stimulation ou
+de nouveauté
+Ennui facile avec la routine,
+recherche d&#x27;expériences
+nouvelles et stimulantes.
+Proposer de la diversité dans
+les tâches et des
+expériences nouvelles
+Besoin de
+reconnaissance sociale et
+de statut
+Recherche de reconnaissance
+publique et d&#x27;un statut social
+élevé.
+Célébrer les réalisations
+publiquement</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">Exoc1mod3</span><span class="exo-meta">722 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices Cycle 1 - Module 3
+1
+Exercices Cycle 1 - Module 3
+À chaque discussion, demande-toi : “Quelles émotions cette personne ressent-
+elle?”.
+Parfois, tu peux ne pas être la source de ces émotions, et parfois ça paraîtra
+évident.
+L’idée est d’activer ton détecteur, et que tu prennes l’habitude de voir ce que les
+gens ressentent, car ça sera la base du travail d’influence que tu pourras
+effectuer par la suite.
+Regarde plus loin que “Content / Pas content”
+Si quelqu’un est en colère, demande-toi, est-ce par frustration ?
+Par la perte de contrôle sur la situation ?
+Ou par une appréhension de ce qui pourrait se passer à l&#x27;avenir si la situation
+dégénérait (autrement dit, la peur d&#x27;une situation qui n&#x27;existe pas) ?</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">Cycle 1mod2modif</span><span class="exo-meta">1812 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices Cycle 1 - Module 2
+1
+Exercices Cycle 1 - Module 2
+Répondre aux questions à l’écrit et visualiser les attentes + Mirror gazzing
+Étape 1 : Répondre à la liste de question suivante, de manière approfondie et en
+pleine concentration.
+Pourquoi ai-je choisi de suivre cette formation ?
+Quels sont les résultats concrets que j&#x27;espères obtenir ?
+Si cette formation surpassait toutes mes attentes, comment cela changerait-il
+ma vie ?
+Comment te comporteras-tu après avoir intégré les techniques de persuasion,
+d’influence et de communication ?
+De quelles manières cela renforcerait-il ma confiance et mon impact
+personnel ?
+Comment cela impacterait-il mes relations ?
+Quelles différences cela provoquerait dans mon avenir professionnel ?
+Étape 2 : Mettre en Place le Mirror Gazing
+Tous les jours, met en place ce nouveau comportement.
+En prenant l’habitude de t’observer droit dans les yeux dans un miroir, tu fais
+accepter à ton miroir le fait que tu sais avoir un eye contact puissant, et tu lui fais
+enregistrer l’image mentale de ta posture.
+Exercices Cycle 1 - Module 2
+2
+C’est-à-dire que tu lui fais se rappeler une version de toi qui est perçue comme
+ayant une posture charismatique, ce qui va influencer tes micro prises de
+décisions au quotidien, car les personnes perçues comme étant plus
+charismatique ont une plus grande capacité à prendre des risques et à tenir leur
+propre décision.
+Ton cerveau va ainsi t’enregistrer dans la catégorie : “Puissant et charismatique”
+Et renforcer chez toi cette croyance.
+Étape 3 : Renforcer ton ancrage
+Tu dois créer un rituel de visualisation et d’affirmation que tu liras à chaque fois
+avant de commencer ton apprentissage dans ce programme pour conditionner ton
+cerveau à y associer la notion de puissance.
+(Comme indiqué en fin du module 1 - cycle 2 à l’écrit)</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">RecapitulatifCycle 1</span><span class="exo-meta">1005 caractères</span></summary>
+              <div class="exo-content"><pre>Récapitulatif Exercices Cycle 1
+1
+Récapitulatif Exercices Cycle 1
+1. Dans un cahier dédié au programme, répondre aux questions suivantes :
+Pourquoi ai-je choisi de suivre cette formation ?
+Quels sont les résultats concrets que j&#x27;espères obtenir ?
+Si cette formation surpassait toutes mes attentes, comment cela changerait-il
+ma vie ?
+Comment te comporteras-tu après avoir intégré les techniques de persuasion,
+d’influence et de communication ?
+De quelles manières cela renforcerait-il ma confiance et mon impact
+personnel ?
+Comment cela impacterait-il mes relations ?
+Quelles différences cela provoquerait dans mon avenir professionnel ?
+2. Avoir une routine quotidienne de Mirror Gazing
+3. Observer dans chaque discussion, l’émotion ressenti par ton interlocuteur
+4. Identifier la posture dans laquelle les gens se positionnent face à toi (Parent
+et son type; Enfant et son type; Adulte)
+5. Avoir une routine de visualisation avant chaque session d’apprentissage et
+à utiliser dans les moments importants</pre></div>
+            </details>
+        </div>
+        <div class="exo-cycle">
+          <div class="exo-cycle-title">Cycle 2</div>
+          
+            <details class="exo">
+              <summary><span class="exo-title">ExoC2Mod1</span><span class="exo-meta">987 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices Cycle 2 Module 1 : Contrôler son corps
+1
+Exercices Cycle 2 Module 1 :
+Contrôler son corps
+Faire la liste des 25-30 actions que ton clone met en place parfaitement et qui, si
+tu les mettais en place, ferait de toi le meilleur être humain possible
+Lis cette liste quotidiennement, même plusieurs fois par jour, en en faisant ta liste
+d’accomplissement.
+1. Il se pousse physiquement tous les jours
+2. Il boit UNIQUEMENT de l’eau et du café
+3. Il ne scroll JAMAIS sur les réseaux sociaux
+4. Il ne s’énerve pas pour des situations qu’il ne peut pas contrôler
+5. Il pratique un sport de combat activement
+6. Il a une diète littéralement parfaite et ne rate jamais un repas
+7. Il a le contrôle sur son énergie sexuelle et ne la donne pas à n’importe qui
+8. Il complimente chaque personne pour qui il a la moindre pensée positive,
+homme ou femme
+9. …
+10.
+11.
+12.
+13.
+14.
+15.
+Exercices Cycle 2 Module 1 : Contrôler son corps
+2
+16.
+17.
+18.
+19.
+20.
+21.
+22.
+23.
+24.
+25.
+26.
+27.
+28.
+29.
+30.</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">ExoCycle 2Mod2</span><span class="exo-meta">1737 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices Cycle 2 Module 2 : Controler son esprit
+1
+Exercices Cycle 2 Module 2 :
+Controler son esprit
+Il existe plusieurs façons de méditer que je qualifierais d’étape de progression.
+Selon ton niveau d’expérience dans la méditation, tu peux passer au niveau
+suivant pour augmenter les bénéfices de ta pratique.
+La méditation va te débloquer des supers pouvoirs dès le niveau 1.
+Plus grand niveau de calme (Très utile également si besoin de beaucoup
+réfléchir)
+Plus grand niveau d’attention (Moins besoin de toujours penser au passé ou au
+futur)
+Sérénité accrue (Moins d’attentes et plus de gratitude)
+Meilleur contrôle sur tes émotions (Niveau de bonheur accru)
+La pratique quotidienne est ESSENTIEL pour réellement comprendre l’impact de
+tes émotions et la maitrise de celle-ci
+Je te recommande d’y aller étape par étape pour garder la pratique la plus facile
+et sereine possible, sans générer de frustration.
+(Si tu peux le faire, méditer au soleil et méditer dans l’herbe ou dans la nature va
+accroitre très largement l’impact de la méditation)
+1. Méditation guidée 10min
+2. Méditation guidée 20min
+3. Méditation avec focus sur les chakras
+Exercices Cycle 2 Module 2 : Controler son esprit
+2
+4. Méditation uniquement avec musique de méditation, concentré sur ta
+respiration
+5. Méditation avec bruit blanc
+6. Méditation sans rien concentré sur ta respiration
+7. Méditation sans rien concentré sur tes vibrations
+Pour les méditations guidées, avec focus sur les chakras, avec musique de
+méditation ou avec bruit blanc, il te suffit de taper sur Youtube pour trouver des
+vidéos.
+Je te recommande de télécharger les vidéos via un convertisseur Youtube mp3
+que tu trouvera sur Google pour éviter d’interrompre ta méditation avec des pubs.</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">Cycle 2Mod3</span><span class="exo-meta">652 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices Cycle 2 Module 3 : La Pnl et le Pouvoir des croyances
+1
+Exercices Cycle 2 Module 3 : La
+Pnl et le Pouvoir des croyances
+Notes les points suivants chez une personne qui t’inspire par son éloquence :
+1. Comment définirais tu sa posture physique ?
+-
+2. Comment définirais-tu sa façon de s’exprimer ?
+-
+3. Quel point de son attitude considère tu marquant/différent des autres.
+-
+Approprie toi ces caractéristique.
+Il ne s’agit pas là de devenir un clone de cette personne, mais d’appliquer cette
+attitude à ta propre personnalité pour améliorer ton charisme.
+Reviens à cette liste chaque jour pour te rappeler de mettre en place ces
+comportements</pre></div>
+            </details>
+            <details class="exo">
+              <summary><span class="exo-title">Exercicec2</span><span class="exo-meta">292 caractères</span></summary>
+              <div class="exo-content"><pre>Tous les Exercices du Cycle 2
+1
+Tous les Exercices du Cycle 2
+1. Contrôle ton corps via la Liste de ton clone
+“CLONE” Cycle 2 - Module 1
+2. Contrôle ton esprit via la méditation
+“Méditation” Cycle 2 - Module 2
+3. Utilise la PNL pour modéliser un comportement
+“Modélisation” Cycle 2 - Module 3</pre></div>
+            </details>
+        </div>
+        <div class="exo-cycle">
+          <div class="exo-cycle-title">Cycle 3</div>
+          
+            <details class="exo">
+              <summary><span class="exo-title">ExerciceCycle 3</span><span class="exo-meta">1490 caractères</span></summary>
+              <div class="exo-content"><pre>Exercices du Cycle 3
+1
+Exercices du Cycle 3
+But de l’exercice : Mettre en place l’application des biais cognitifs et s’enregistrer
+après chaque victoire.
+L’objectif va être d’utiliser chacun des biais cognitifs cités dans le cycle (si
+possible dans plusieurs contextes) pour tester leur efficacité dans l’influence du
+comportement.
+À chaque fois que tu as utilisé l’un de ces biais avec succès, enregistre une vidéo
+décrivant la scène immédiatement.
+Si tu ne peux pas la tourner immédiatement, fais une note sur ton téléphone écrite
+ou vocale, décrivant la scène le mieux possible pour n’oublier aucun détail quand
+tu tourneras plus tard ta vidéo.
+Règles :
+Tu peux noter les questions qui vont suivre sur un papier pour y répondre une par
+une dans ta vidéo sans avoir à les retenir par cœur.
+Fais une vidéo à chaque utilisation d’un biais cognitif différent.
+Fais en sorte que tes vidéos durent quelques minutes tout au plus.
+Exprime-toi avec la plus grande éloquence possible en racontant cette histoire.
+Filme-toi au format vertical.
+Au moment d’enregistrer ta vidéo, suis ce processus :
+1. Faire monter ton niveau d’énergie à travers ta routine de visualisation utilisé
+dans les précédents module
+2. Décrire la situation dans laquelle tu as utilisé un biais cognitif
+Exercices du Cycle 3
+2
+3. Comment tu l’as utilisé ?
+4. Quel a été l’impact sur la discussion / sur la personne face à toi ?
+5. Quel est ton ressenti concernant l’impact de l’utilisation des biais cognitifs au
+quotidien ?</pre></div>
+            </details>
+        </div>
+        <div class="exo-cycle">
+          <div class="exo-cycle-title">Cycle 4</div>
+          
+            <details class="exo">
+              <summary><span class="exo-title">Liste des 50 biais cognitifs et comment les appliquer</span><span class="exo-meta">23975 caractères</span></summary>
+              <div class="exo-content"><pre>Liste de 50 biais cognitifs et comment les appliquer
+1
+Liste de 50 biais cognitifs et
+comment les appliquer
+Voici une liste de biais cognitifs et des exemples en business / du quotidien.
+Si tu cherches à en intégrer pleinement la compréhension, je te recommande de
+lire la liste une première fois, puis d’en choisir un, sur lequel tu porteras
+simplement ta concentration pour le repérer dans la vie.
+Il sera très amusant pour toi d’être le seul à te rendre compte que tu constates un
+biais cognitif.
+Une fois constater tu pourras choisir de le chercher à nouveau ou bien de passer
+au suivant.
+Cela rendra ta mémorisation beaucoup plus efficace en attachant une histoire
+personnelle à chacun des biais via un souvenir que tu auras constaté toi même.
+(Les biais cognitifs ne sont pas des choses mauvaises que l’ont doit à tout pris
+éviter, il faut simplement s’en rendre compte pour garder nos moyens lors de
+décisions et ne pas se retrouver à faire des choses que l’on ne voudrait pas faire,
+se laissant influencer par notre propre cerveau.)
+1. Tendance à la sur-réponse à la récompense (incitations)
+Le principal moteur du comportement humain est l&#x27;incitation. Une incitation est
+une force de motivation pour quelqu&#x27;un à faire quelque chose, généralement
+dans son propre intérêt.
+Exemple (business) : Une entreprise offre des réductions importantes pour
+attirer des clients, incitant les gens à acheter rapidement pour profiter de
+l&#x27;offre.
+Exemple (quotidien) : Un enfant est plus susceptible de ranger sa chambre si
+ses parents lui promettent une sortie au parc après.
+Liste de 50 biais cognitifs et comment les appliquer
+2
+2. Tendance à la sur-réponse à la punition
+Les humains n&#x27;aiment pas faire des choses qui entraînent une punition. Ils
+évitent de prendre des décisions qui les exposeraient à une forme de sanction.
+Exemple (business) : Un employé évite de proposer des idées nouvelles de
+peur d&#x27;être critiqué par ses supérieurs.
+Exemple (quotidien) : Un élève n&#x27;ose pas participer en classe par peur de
+recevoir des moqueries en cas d&#x27;erreur.
+3. Tendance à l&#x27;influence par simple association
+Les humains sont facilement influencés par association.
+Exemple (business) : Si un produit est vendu à un prix très bas, les clients
+peuvent l&#x27;associer à une faible qualité.
+Exemple (quotidien) : Une personne évite un restaurant parce que ses amis
+n&#x27;ont pas aimé l&#x27;endroit, même si elle n&#x27;y est jamais allée.
+4. Tendance à l&#x27;affection et à l&#x27;amour
+Les humains sont plus susceptibles d&#x27;agir lorsqu&#x27;ils aiment ou adorent la
+personne qui leur demande d&#x27;agir.
+Exemple (business) : Les clients sont plus susceptibles d&#x27;acheter chez un
+vendeur sympathique et attentif.
+Exemple (quotidien) : Un enfant est plus disposé à écouter un conseil venant
+d&#x27;un parent qu&#x27;il admire.
+5. Tendance à la haine et au dégoût
+Les humains sont moins enclins à agir s&#x27;ils détestent ou méprisent la personne
+qui leur demande d&#x27;agir.
+Exemple (business) : Un client refuse d&#x27;acheter un produit d&#x27;une marque qu&#x27;il
+n&#x27;aime pas, même si le produit est de qualité.
+Exemple (quotidien) : Une personne rejette systématiquement les opinions
+d&#x27;une célébrité qu&#x27;elle déteste, même si ces opinions sont pertinentes.
+6. Tendance à éviter le doute
+Les humains n&#x27;aiment pas rester dans le doute et prennent des décisions
+irrationnelles pour s&#x27;en sortir.
+Liste de 50 biais cognitifs et comment les appliquer
+3
+Exemple (business) : Un prospect choisit de ne pas prendre rendez-vous
+avec un consultant s&#x27;il doute de la valeur du service.
+Exemple (quotidien) : Une personne achète un produit de marque plutôt
+qu&#x27;une marque inconnue pour éviter l&#x27;incertitude de la qualité.
+7. Tendance à éviter l&#x27;incohérence
+Les humains sont biaisés pour éviter d&#x27;être incohérents avec leur identité,
+leurs croyances et leurs paradigmes.
+Exemple (business) : Un client qui a déjà exprimé de l&#x27;intérêt pour un produit
+est plus susceptible de l&#x27;acheter pour rester cohérent avec ses actions
+passées.
+Exemple (quotidien) : Quelqu&#x27;un continue de suivre un régime même s&#x27;il
+n&#x27;aime pas les résultats pour ne pas contredire sa décision initiale de perdre
+du poids.
+8. Biais de confirmation (engagement et cohérence)
+Les humains cherchent à confirmer ce qu&#x27;ils croient déjà.
+Exemple (business) : Un prospect qui pense que les publicités sur Facebook
+sont efficaces cherchera des preuves qui confirment cette idée, même si
+d&#x27;autres plateformes fonctionnent mieux.
+Exemple (quotidien) : Une personne qui croit en un régime alimentaire
+particulier cherchera des informations qui confirment son efficacité et
+ignorera les critiques.
+9. Tendance à la curiosité
+Les humains sont curieux et cela influence leurs actions.
+Exemple (business) : Un site web trop détaillé peut étouffer la curiosité du
+prospect et réduire son envie d&#x27;en savoir plus sur l&#x27;entreprise.
+Exemple (quotidien) : Une personne finit un livre ou une vidéo même si
+l&#x27;histoire ne lui plaît pas, simplement pour satisfaire sa curiosité.
+10. Tendance à l&#x27;équité kantienne
+Les humains attendent d&#x27;être traités équitablement et sont sensibles à un
+manque perçu d&#x27;équité.
+Liste de 50 biais cognitifs et comment les appliquer
+4
+Exemple (business) : Un employé s&#x27;indigne lorsqu&#x27;il apprend qu&#x27;un collègue
+moins performant gagne plus que lui, exigeant une augmentation pour rétablir
+l&#x27;équité.
+Exemple (quotidien) : Un enfant se plaint lorsqu&#x27;il reçoit une plus petite part
+de dessert que son frère, et trouve cela injuste.
+11. Excès de considération pour soi
+Les humains surestiment souvent leurs compétences et leur objectivité.
+Exemple (business) : Un entrepreneur échoue dans son lancement mais
+attribue cet échec au marché, sans remettre en question ses propres
+décisions.
+Exemple (quotidien) : Quelqu&#x27;un se croit meilleur conducteur que la majorité
+des gens, même sans preuves tangibles.
+12. Évitement de la douleur et déni
+Les humains évitent la douleur en entrant dans un état de déni.
+Exemple (business) : Un chef d&#x27;entreprise persiste à utiliser une stratégie
+marketing inefficace en blâmant le contexte économique plutôt que ses
+propres choix.
+Exemple (quotidien) : Une personne refuse d&#x27;admettre qu&#x27;elle a pris du poids
+et attribue ses vêtements plus serrés au rétrécissement dû au lavage.
+13. Tendance à l&#x27;optimisme excessif
+Beaucoup de gens sont trop optimistes et surestiment les résultats ou la
+rapidité avec laquelle ils peuvent les obtenir.
+Exemple (business) : Un entrepreneur prévoit que son nouveau produit sera
+un succès immédiat et sous-estime le temps nécessaire pour atteindre cet
+objectif.
+Exemple (quotidien) : Une personne pense qu&#x27;elle peut terminer un projet en
+une journée, même si cela prend habituellement une semaine.
+14. Tendance à la sur-réaction à la privation
+Les humains sont stressés à l’idée de la perte et réagissent mal lorsqu&#x27;ils
+perdent quelque chose.
+Liste de 50 biais cognitifs et comment les appliquer
+5
+Exemple (business) : Une offre à durée limitée pousse un client à acheter
+rapidement de peur de manquer une opportunité.
+Exemple (quotidien) : Une personne se précipite pour acheter des billets de
+concert lorsqu&#x27;elle apprend qu&#x27;ils sont presque tous vendus.
+15. Tendance à la preuve sociale
+Les humains prennent souvent des décisions basées sur ce que font les
+autres.
+Exemple (business) : Les clients sont plus enclins à acheter un produit après
+avoir vu de nombreux témoignages positifs en ligne.
+Exemple (quotidien) : Une personne choisit un restaurant bondé plutôt qu&#x27;un
+restaurant vide, pensant que la foule est un signe de qualité.
+16. Tendance à la mauvaise réaction au contraste
+Les gens perçoivent les choses en comparaison avec d&#x27;autres, formant un
+jugement basé sur le contraste.
+Exemple (business) : Un produit à 1 000 € semble bon marché après avoir été
+comparé à un autre produit à 10 000 €.
+Exemple (quotidien) : Une personne trouve un appartement spacieux après
+avoir visité plusieurs logements beaucoup plus petits.
+17. Tendance à l’hyper influence de l&#x27;autorité
+Les gens assignent de la crédibilité aux figures d&#x27;autorité et sont plus enclins à
+suivre leurs conseils.
+Exemple (business) : Un client achète un produit recommandé par un expert
+de renom, même s&#x27;il n&#x27;est pas le plus adapté à ses besoins.
+Exemple (quotidien) : Une personne suit aveuglément les conseils d&#x27;un
+médecin célèbre sans chercher un deuxième avis.
+18. Clôture cognitive
+Les humains aiment que les choses soient claires et en ordre, et prennent
+souvent des décisions juste pour obtenir une clôture.
+Exemple (business) : Un prospect décide de signer un contrat avant d&#x27;avoir
+examiné toutes les options, simplement pour clôturer la décision.
+Liste de 50 biais cognitifs et comment les appliquer
+6
+Exemple (quotidien) : Une personne prend une décision hâtive pour acheter
+une voiture sans consulter d&#x27;autres concessions, juste pour éviter de rester
+indécise.
+19. Dérive cognitive
+Les systèmes de croyances des gens changent progressivement avec le
+temps, souvent après une exposition répétée à une idée.
+Exemple (business) : Un client finit par accepter de tester une nouvelle
+méthode de vente après des mois d&#x27;exposition continue à l&#x27;idée.
+Exemple (quotidien) : Une personne qui au départ ne croit pas aux bienfaits
+de la méditation finit par l&#x27;adopter après avoir été régulièrement exposée à des
+articles, des vidéos ou des témoignages positifs sur le sujet.
+20. Dissonance cognitive
+Les humains ont du mal à maintenir deux croyances opposées dans leur
+esprit, ce qui les pousse à prendre des décisions pour réduire cette
+contradiction.
+Exemple (business) : Un prospect hésite à acheter chez deux vendeurs
+concurrents proposant le même produit et finit par choisir l&#x27;un pour éviter le
+conflit interne.
+Exemple (quotidien) : Une personne justifie l&#x27;achat d&#x27;un produit coûteux en
+trouvant des raisons pour se convaincre que c&#x27;était un bon choix, même si elle
+doute.
+21. Biais de familiarité
+Les humains sont plus enclins à aimer, faire confiance et croire en des choses
+qui leur sont familières.
+Exemple (business) : Un client choisit de travailler avec une entreprise qu&#x27;il
+connaît déjà, même si une nouvelle offre pourrait mieux répondre à ses
+besoins.
+Exemple (quotidien) : Une personne achète toujours les mêmes produits au
+supermarché simplement parce qu&#x27;elle les connaît, sans essayer de nouvelles
+marques.
+22. Effet Ikea
+Liste de 50 biais cognitifs et comment les appliquer
+7
+Les gens aiment les choses qu&#x27;ils construisent eux-mêmes ou les idées qu&#x27;ils
+développent par eux-mêmes.
+Exemple (business) : Un entrepreneur préfère ses propres idées de stratégie
+marketing, même si elles sont moins efficaces que celles d&#x27;un consultant.
+Exemple (quotidien) : Une personne est plus attachée à un meuble qu&#x27;elle a
+monté elle-même, même s&#x27;il est moins pratique.
+23. Tendance à la réciprocité
+Les gens se sentent naturellement obligés envers ceux qui leur ont rendu
+service, et cherchent à rendre la pareille.
+Exemple (business) : Un client se sent redevable envers un vendeur qui lui a
+offert une consultation gratuite et est plus enclin à acheter un produit.
+Exemple (quotidien) : Une personne rend un service à un ami parce que ce
+dernier lui a déjà rendu un service auparavant.
+24. Effet Ben Franklin
+Nous sommes plus enclins à aimer les personnes pour lesquelles nous avons
+fait des faveurs, et plus susceptibles de refaire des faveurs pour elles.
+Exemple (business) : Un prospect qui a déjà accepté de petits conseils
+gratuits d&#x27;un coach est plus enclin à acheter une formation complète plus tard.
+Exemple (quotidien) : Quelqu&#x27;un est plus disposé à prêter de nouveau de
+l&#x27;argent à un ami après lui avoir déjà prêté une première fois.
+25. Biais d&#x27;information
+Les humains ont tendance à rechercher plus d&#x27;informations avant de prendre
+une décision, même lorsque ces informations ne sont pas pertinentes pour la
+décision en question.
+Exemple (business) : Un prospect demande des informations
+supplémentaires avant un rendez-vous, mais utilise ensuite ces détails pour
+prendre une décision sans discuter avec le vendeur.
+Exemple (quotidien) : Une personne consulte de multiples critiques en ligne
+avant d&#x27;acheter un produit, même si elle a déjà décidé quel produit acheter.
+26. Biais d&#x27;action
+Liste de 50 biais cognitifs et comment les appliquer
+8
+Les humains ont un biais vers l&#x27;action, même lorsque cette action n&#x27;est pas
+nécessaire.
+Exemple (business) : Un vendeur encourage un prospect à essayer une petite
+amélioration même si ce dernier pense que son système fonctionne déjà bien,
+pour profiter de ce biais vers l&#x27;action.
+Exemple (quotidien) : Une personne réorganise inutilement sa maison
+simplement pour se sentir productive, même si ce n&#x27;était pas nécessaire.
+27. Tendance au changement de choix non adaptatif
+Les gens évitent de refaire des choix similaires à ceux qui ont eu des résultats
+négatifs dans le passé.
+Exemple (business) : Un prospect évite de travailler avec une autre agence de
+marketing car il a été déçu par une agence précédente, même si la nouvelle
+offre est différente.
+Exemple (quotidien) : Une personne n&#x27;achète plus de vêtements en ligne
+après avoir reçu une taille incorrecte la dernière fois.
+28. Escalade de l&#x27;engagement (biais des coûts irrécupérables)
+Les gens ont tendance à doubler leurs engagements, même lorsque ce n&#x27;est
+pas la bonne chose à faire, en raison des ressources déjà investies.
+Exemple (business) : Si un vendeur a passé 60 minutes sur un appel de vente
+sans vendre, il est plus probable qu&#x27;il passe encore 15 minutes pour justifier le
+temps déjà investi.
+Exemple (quotidien) : Une personne continue à regarder une série qu&#x27;elle
+n&#x27;apprécie pas vraiment parce qu&#x27;elle a déjà vu plusieurs saisons.
+29. Biais de la main chaude
+Les gens pensent que la performance passée d&#x27;une personne influence ses
+résultats futurs.
+Exemple (business) : Si vous montrez à un prospect que les derniers clients
+ont obtenu d&#x27;excellents résultats, il sera plus enclin à penser qu&#x27;il aura les
+mêmes résultats.
+Exemple (quotidien) : Une personne pense que parce qu&#x27;elle a gagné
+plusieurs parties de suite à un jeu de société, elle continuera à gagner.
+Liste de 50 biais cognitifs et comment les appliquer
+9
+30. Effet d&#x27;ambiguïté
+Les humains évitent l&#x27;ambiguïté et sont moins susceptibles d&#x27;agir sur des
+choses ou des décisions qui sont floues ou incertaines.
+Exemple (business) : Un prospect hésite à s&#x27;engager avec une entreprise si
+les conditions de l&#x27;offre ne sont pas clairement expliquées.
+Exemple (quotidien) : Une personne choisit de ne pas participer à un
+événement si elle n&#x27;a pas suffisamment de détails sur son déroulement.
+31. Biais du statu quo
+Les humains sont biaisés vers la conservation de leurs méthodes et croyances
+actuelles.
+Exemple (business) : Un client continue d&#x27;utiliser une solution informatique
+obsolète simplement parce qu&#x27;il y est habitué, même si une alternative plus
+efficace est disponible.
+Exemple (quotidien) : Une personne fréquente toujours le même restaurant
+par habitude, même si un nouveau restaurant plus intéressant a ouvert à
+proximité.
+32. Effet Dunning-Kruger
+Les personnes qui manquent de compétences surestiment souvent leurs
+capacités, tandis que celles qui en ont sous-estiment souvent leur propre
+compétence.
+Exemple (business) : Un prospect surévalue sa capacité à gérer les réseaux
+sociaux de son entreprise et rejette l&#x27;idée d&#x27;engager un expert.
+Exemple (quotidien) : Quelqu&#x27;un qui a appris à cuisiner quelques plats
+simples se croit suffisamment compétent pour participer à une compétition
+culinaire.
+33. Effet de vérité illusoire
+Les humains ont tendance à percevoir des affirmations comme plus vraies
+lorsqu&#x27;ils y ont déjà été exposés.
+Exemple (business) : Un prospect entend plusieurs fois qu&#x27;un produit est &quot;le
+meilleur sur le marché&quot;, ce qui le convainc progressivement de cette
+affirmation.
+Liste de 50 biais cognitifs et comment les appliquer
+10
+Exemple (quotidien) : Une personne croit que certains aliments sont bons
+pour la santé simplement parce qu&#x27;elle a entendu cette affirmation à plusieurs
+reprises, même sans preuves.
+34. Effet de la rime comme raison
+Les humains donnent plus de crédibilité aux affirmations qui riment.
+Exemple (business) : Un slogan publicitaire qui rime semble plus convaincant
+aux yeux des clients, même s&#x27;il n&#x27;apporte pas d&#x27;information nouvelle.
+Exemple (quotidien) : Des expressions comme &quot;une pomme par jour éloigne
+le docteur pour toujours&quot; semblent plus crédibles en raison de la rime.
+35. Validation subjective
+Les humains sont plus enclins à considérer une affirmation comme vraie si elle
+a une signification personnelle pour eux.
+Exemple (business) : Un prospect réagit mieux à un argument de vente qui
+s&#x27;aligne spécifiquement avec sa situation et ses problèmes personnels.
+Exemple (quotidien) : Une personne se reconnaît dans un horoscope qui
+décrit vaguement des traits de personnalité communs, et croit qu&#x27;il est
+personnalisé pour elle.
+36. Biais de rareté
+Les humains sont biaisés envers les choses qui sont rares ou perçues comme
+rares.
+Exemple (business) : Une pierre précieuse tient en partie sont prix de sa
+rareté.
+Exemple (quotidien) : Une personne achète un produit de luxe rare
+simplement parce qu&#x27;il est en édition limitée, même si elle n&#x27;en a pas besoin.
+37. Biais d&#x27;urgence
+Les humains sont plus enclins à agir rapidement lorsqu&#x27;ils sentent qu&#x27;il y a une
+urgence.
+Exemple (business) : Un client décide d&#x27;acheter une offre promotionnelle
+avant la fin de la journée, sous la pression du temps limité.
+Liste de 50 biais cognitifs et comment les appliquer
+11
+Exemple (quotidien) : Une personne se dépêche de réserver un billet d&#x27;avion
+parce que l&#x27;offre expirera bientôt.
+38. Conditionnement &quot;click, paf&quot;
+Les humains ont des réponses automatiques conditionnées, souvent basées
+sur des stimuli répétés.
+Exemple (business) : Un prospect supprime automatiquement un e-mail de
+prospection qui ressemble à tous ceux qu&#x27;il reçoit habituellement, sans même
+le lire.
+Exemple (quotidien) : Une personne accroche automatiquement son manteau
+à la même place chaque fois qu&#x27;elle rentre chez elle, sans y penser.
+39. Tendance à respecter les raisons
+Les gens sont plus susceptibles de faire quelque chose s&#x27;ils croient qu&#x27;il y a
+une raison pour le faire, même si cette raison n&#x27;a pas besoin d&#x27;être
+particulièrement logique.
+Exemple (business) : Un vendeur qui inclut &quot;parce que vous le méritez&quot; dans
+son argumentaire voit ses clients plus enclins à acheter.
+Exemple (quotidien) : Une personne laisse quelqu&#x27;un passer devant elle dans
+une file d&#x27;attente lorsqu&#x27;il dit : &quot;Je suis pressé&quot;, même si tout le monde est
+probablement pressé.
+40. Biais égocentrique
+Les humains se fient souvent trop à leur propre perspective et ont une haute
+opinion d&#x27;eux-mêmes.
+Exemple (business) : Un prospect refuse de prendre en compte un conseil
+d&#x27;amélioration pour son entreprise, convaincu qu&#x27;il sait mieux que tout le
+monde ce qui est bon pour lui.
+Exemple (quotidien) : Une personne se dispute avec un ami, persuadée que
+son point de vue est le seul valable, sans essayer de comprendre l&#x27;autre
+perspective.
+41. Biais d&#x27;ancrage
+Les humains ont tendance à s&#x27;appuyer trop lourdement sur la première
+information qu&#x27;ils reçoivent (l&#x27;ancre) lorsqu&#x27;ils prennent des décisions
+Liste de 50 biais cognitifs et comment les appliquer
+12
+ultérieures.
+Exemple (business) : Si un produit est initialement proposé à 100 000 €, puis
+baissé à 20 000 €, ce prix réduit semblera beaucoup plus abordable comparé
+à l&#x27;ancre initiale.
+Exemple (quotidien) : Un consommateur considère que des chaussures à 150
+€ sont une bonne affaire après avoir vu d&#x27;abord une paire à 300 €, même si
+150 € reste cher.
+42. Tendance à la mauvaise pondération de la disponibilité
+Les humains ont tendance à choisir l&#x27;option qui leur semble la plus accessible
+ou disponible, même si une meilleure option existe.
+Exemple (business) : Un prospect choisit de travailler avec l&#x27;entreprise qui a
+répondu en premier à son e-mail, même si une autre entreprise propose un
+meilleur service.
+Exemple (quotidien) : Une personne commande un plat rapide en livraison,
+bien qu&#x27;elle ait des ingrédients frais à cuisiner chez elle.
+43. Illusion de fréquence
+Après avoir remarqué quelque chose pour la première fois, les gens ont
+tendance à le remarquer plus souvent, croyant qu&#x27;il est plus fréquent qu&#x27;il ne
+l&#x27;est en réalité.
+Exemple (business) : Après avoir vu un type de publicité pour la première fois,
+un prospect a l&#x27;impression de la voir partout, renforçant son impact.
+Exemple (quotidien) : Une personne remarque un modèle de voiture pour la
+première fois et a l&#x27;impression de le voir constamment sur la route après cela.
+44. Effet Barnum
+Les gens croient souvent que des descriptions vagues et générales
+s&#x27;appliquent spécifiquement à eux.
+Exemple (business) : Un argumentaire de vente décrivant les clients idéaux
+comme étant &quot;travailleurs et ambitieux&quot; semble particulièrement pertinent
+pour un prospect, même s&#x27;il s&#x27;applique à presque tout le monde.
+Exemple (quotidien) : Une personne lit son horoscope et se reconnaît dans
+une description large comme &quot;vous faites face à des défis, mais vous les
+Liste de 50 biais cognitifs et comment les appliquer
+13
+surmonterez&quot;.
+45. Biais du risque zéro
+Les humains ont tendance à privilégier l&#x27;élimination totale des risques, même
+si une option plus risquée offre un meilleur ratio risque-récompense.
+Exemple (business) : Un client choisit un produit avec une garantie de
+remboursement complet, même si une alternative sans garantie pourrait mieux
+répondre à ses besoins.
+Exemple (quotidien) : Une personne choisit une assurance tous risques pour
+sa voiture, même si elle conduit rarement et que l&#x27;assurance coûte cher.
+46. Biais de l&#x27;humour
+Les humains sont souvent influencés par l&#x27;humour et sont plus enclins à prêter
+attention et à agir sur des choses qui les font rire.
+Exemple (business) : Un prospect est plus attentif à une publicité
+humoristique et se souvient de la marque grâce à la blague.
+Exemple (quotidien) : Une femme peut être touché émotionnellement par
+l’humour d’un homme et en trouver toutes ses autres caractéristiques
+améliorées.
+47. Décote hyperbolique
+Les gens sont plus enclins à choisir des récompenses plus petites et
+immédiates que des récompenses plus grandes à long terme.
+Exemple (business) : Un prospect préfère un abonnement mensuel à un
+paiement unique pour un service, même si le paiement unique est plus
+avantageux à long terme.
+Exemple (quotidien) : Une personne dépense de l&#x27;argent dans des achats
+impulsifs, préférant la gratification immédiate à l&#x27;épargne pour des projets
+futurs.
+48. Effet autruche
+Les humains ont tendance à ignorer les situations ou informations négatives,
+préférant &quot;enterrer leur tête dans le sable&quot; pour éviter de faire face à la réalité.
+Liste de 50 biais cognitifs et comment les appliquer
+14
+Exemple (business) : Un entrepreneur ignore les avis négatifs sur son produit,
+préférant se concentrer uniquement sur les commentaires positifs.
+Exemple (quotidien) : Une personne évite de consulter son relevé bancaire
+après des dépenses excessives, refusant de faire face à sa situation
+financière.
+49. Pensée de groupe
+La pensée de groupe survient lorsque de grandes foules ou groupes
+influencent la pensée individuelle, conduisant souvent à des décisions
+irrationnelles.
+Exemple (business) : Lors d&#x27;un séminaire, un grand groupe de personnes
+achète un produit après que plusieurs autres participants enthousiastes aient
+montré de l&#x27;intérêt.
+Exemple (quotidien) : Une personne change d&#x27;avis lors d&#x27;une réunion après
+avoir remarqué que tous les autres membres de son équipe sont d&#x27;accord
+avec une décision différente de la sienne.
+50. Effet de récence
+Les humains se souviennent plus facilement des dernières informations
+auxquelles ils ont été exposés, ce qui influence leur prise de décision.
+Exemple (business) : Un prospect est plus influencé par le dernier argument
+présenté par un vendeur, car c&#x27;est ce dont il se souvient le mieux.
+Exemple (quotidien) : Après avoir regardé une série d&#x27;émissions, une
+personne se souvient principalement de l&#x27;épisode final et base son opinion
+globale sur celui-ci.</pre></div>
+            </details>
+        </div>
+    </div>
+    </section>
+    <section class="formation" id="business-army-copy-6b059f2a-copy-bfe92dcd" style="--fc:#3b82f6">
+      <div class="formation-header">
+        <div class="formation-icon">💙</div>
+        <div>
+          <div class="formation-tag">Créer un business autour de sa passion</div>
+          <h2>PASSION BLUE-PRINT</h2>
+        </div>
+      </div>
+      <p class="formation-intro">Comprendre l&#x27;intérêt de développer un business autour d&#x27;une passion, identifier une passion forte, comprendre comment la monétiser. Créer et développer ton business en fonction de TES objectifs.</p>
+      <div class="formation-stats">
+        <span>1 blocs</span>
+        <span>7 leçons</span>
+        <span>175K caractères de contenu</span>
+      </div>
+      
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> PASSION BLUE PRINT</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">La passion rend imbattable</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Pour évoluer sainement dans le business, il faut comprendre une chose le plus important c&#x27;est la vie.</p><p>Donc si tu sacrifies la vie pour un business de m en échange de faire de l&#x27;argent, est ce que tu as gagné, non?</p><p>Une erreur commune que beaucoup de gens font, c&#x27;est de s&#x27;imaginer que ce qu&#x27;ils aiment faire, c&#x27;est pas un business sous prétexte qu&#x27;ils n&#x27;ont pas déjà une idée sur comment la monétiser avant toute chose, il faut comprendre ce que c&#x27;est que l&#x27;argent.</p><p>C&#x27;est un outil parce que ça te permet avant toute chose d&#x27;avoir la tranquillité d&#x27;esprit.</p></div>
+              <div class="lesson-quotes"><blockquote>Pour évoluer sainement dans le business, il faut comprendre une chose le plus important c&#x27;est la vie.</blockquote><blockquote>Donc si tu sacrifies la vie pour un business de m en échange de faire de l&#x27;argent, est ce que tu as gagné, non?</blockquote><blockquote>Une erreur commune que beaucoup de gens font, c&#x27;est de s&#x27;imaginer que ce qu&#x27;ils aiment faire, c&#x27;est pas un business sous prétexte qu&#x27;ils n&#x27;ont pas déjà une idée sur comment la monétiser avant toute chose, il faut comprendre ce que c&#x27;est que l&#x27;argent.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Avoir un Concept qui vend tout seul</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Salut, je m&#x27;appelle Billy et je suis le patron de Billy point.</p><p>Yo, et dans cette vidéo, je vais expliquer comment je suis passé de déménager plus d&#x27;une quinzaine de fois juste pendant le collège et de boire de l&#x27;alcool depuis mes ans à coacher des centaines de vendeurs, monter des entreprises dans plusieurs domaines en France et aux états-unis.</p><p>Et l&#x27;année dernière, participer au développement d&#x27;une boîte à deux zéro en un an.</p><p>Avant de commencer, j&#x27;ai envie de te parler d&#x27;une notion parce que la plupart des gens, ils n&#x27;ont pas la discipline mentale nécessaire pour regarder une formation en entier, quoi qu&#x27;il arrive, même quand elle est unique, même quand c&#x27;est la meilleure de France, ils n&#x27;ont pas cette discipline.</p></div>
+              <div class="lesson-quotes"><blockquote>Et c&#x27;est là que tu leur vends le produit le plus exceptionnel qu&#x27;ils ont jamais vu parce que tu viens d&#x27;exploser leur standard.</blockquote><blockquote>Comment avoir un gros pouvoir de persuasion, notamment à travers Le fait que quant à la meilleure offre quoi qu&#x27;il arrive, le client, il est persuadé parce que il n&#x27;a pas de meilleure option.</blockquote><blockquote>Ils vivent comme s&#x27;ils avaient le temps et moi qui ai l&#x27;argent, je marche toujours plus vite que tout le monde et me dis pas oui, mais les gens, ils veulent pas tous plus d&#x27;argent.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Passion et charbon</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Pour le même business dont je t&#x27;ai parlé précédemment, je me retrouvais à parler à des gens à qui je n&#x27;avais pas parlé depuis des années.</p><p>Et ces gens là du coup forcément, on se disait salut, comment tu vas, ça va?</p><p>Et ils me répondaient rien de spécial des gens que je n&#x27;avais pas vu depuis trois, quatre, cinq ans parfois plus.</p><p>J&#x27;ai commencé l&#x27;entrepreneuriat à ans en soi, dès que j&#x27;ai eu l&#x27;opportunité, ce qui fait que mon entourage, comme beaucoup d&#x27;entre vous, il m&#x27;a vu me mettre d&#x27;un coup, a vraiment concentrer ma vie dans cette direction.</p></div>
+              <div class="lesson-quotes"><blockquote>S&#x27;il y a un business que tu sais absolument que tu devrais faire que tu as toujours voulu faire, mais c&#x27;est juste que tu n&#x27;as jamais osé.</blockquote><blockquote>Et ça devient le programme qui apporte le plus de valeur sur le marché aussi simple que ça.</blockquote><blockquote>J&#x27;ai eu le temps de partir de mon côté, faire de l&#x27;argent, faire toutes ces choses, toutes les choses que j&#x27;ai fait dans ma vie revenir et sur youtube, ça avait toujours pas bougé.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Choisir un marché et une niche</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Les deux manières qu&#x27;on vient d&#x27;observer pour gagner de l&#x27;argent.</p><p>C&#x27;est numéro un, le positionnement numéro deux, la compétence.</p><p>Si tu vends un produit, quand tu vends un vêtement de haute qualité, tu vends ton savoir faire tout en amenant l&#x27;émotion qui va avec le fait de porter ton produit.</p><p>Les gens, ils achètent du Dior aussi parce qu&#x27;ils se sentent plus puissants et raffinés en portant le vêtement et t&#x27;as pas besoin de faire des milliards par an pour avoir un esprit de marque unique.</p></div>
+              <div class="lesson-quotes"><blockquote>Évidemment, si tu veux vendre un lecteur cassette pour les voitures, même si t&#x27;as le meilleur lecteur cassette du monde, ça pas être le plus facile de faire de l&#x27;argent le marché, il est mort et il meurt de plus en plus.</blockquote><blockquote>Et il y a des personnes qui font énormément d&#x27;argent en ayant simplement de grandes capacités de persuasion, mais avec une offre normale, la satisfaction, elle ne va probablement pas être exceptionnelle.</blockquote><blockquote>La niche, c&#x27;est là que se trouve l&#x27;argent, parce que c&#x27;est dans la niche que t&#x27;auras les meilleurs taux de conversion, c&#x27;est-à-dire le plus grand nombre de personnes qui voient ton offre et qui achètent en plus le fait de cibler un client précis.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Définir son prix</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Dans la première expérience de vendeur que j&#x27;ai eue, je travaillais pour une compagnie américaine qui vendait des crèmes pour le visage et des compléments alimentaires pour le sport.</p><p>C&#x27;était des trucs assez originaux et ils vendait ça pour plusieurs centaines d&#x27;euros.</p><p>C&#x27;était la première fois que moi même, j&#x27;étais confronté confronté à l&#x27;idée qu&#x27;il y avait des crèmes pour le visage qui pouvaient coûter des centaines d&#x27;euros.</p><p>J&#x27;avais ans et je rencontrai des collègues qui travaillaient aussi dans cette entreprise et qui faisaient plusieurs dizaines de milliers d&#x27;euros par mois en vendant ces mêmes produits quelques mois après avoir démarré dans cette entreprise, même si je n&#x27;avais pas trop de réussite, tu as, c&#x27;était mes débuts d&#x27;expérience dans la vente.</p></div>
+              <div class="lesson-quotes"><blockquote>Si tu regardes bien le but de ton offre, c&#x27;est d&#x27;avoir tellement plus de valeur que tu peux vendre fois plus cher que ce que t&#x27;as en tête et que à ce prix là, tout le monde se sent obligé d&#x27;acheter ton produit ou ton service.</blockquote><blockquote>Donc, en montant tes prix, les gens y deviennent plus clément parce que tes clients, c&#x27;est des gens qui cherchent la valeur plutôt que le prix.</blockquote><blockquote>Et donc la qualité de l&#x27;offre qui devient exceptionnelle et en plus la confiance de ton équipe de vente, puisqu&#x27;ils savent que tu vends une ding gris.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Avoir la meilleure offre</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Donc on vient de voir que les gens sont en demande de produits de luxe et qu&#x27;ils n&#x27;ont pas de problème à payer un prix élevé et à ce que t&#x27;es une marge élevée si la valeur est cohérente.</p><p>Donc ton produit y con convertira à peu près à n&#x27;importe quel prix.</p><p>Si la valeur, elle est suffisamment élevée, on va voir comment définir une offre tellement exceptionnelle que tes clients se sentiraient stupide de ne pas acheter.</p><p>Beaucoup de gens cherchent l&#x27;idée du siècle qui n&#x27;a jamais été inventé avant limite.</p></div>
+              <div class="lesson-quotes"><blockquote>Si la valeur, elle est suffisamment élevée, on va voir comment définir une offre tellement exceptionnelle que tes clients se sentiraient stupide de ne pas acheter.</blockquote><blockquote>L&#x27;important dans l&#x27;immédiat, c&#x27;est d&#x27;apporter de la valeur pour ton client parce que c&#x27;est la raison pour laquelle il voudra te donner son argent.</blockquote><blockquote>Donc on vient de voir que les gens sont en demande de produits de luxe et qu&#x27;ils n&#x27;ont pas de problème à payer un prix élevé et à ce que t&#x27;es une marge élevée si la valeur est cohérente.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Wow Effect</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Il faut comprendre que le résultat rêvé, c&#x27;est toujours la raison pour laquelle quelqu&#x27;un a besoin de ton offre.</p><p>S&#x27;il pouvait avoir le résultat rêvé, lui tomber du ciel gratuitement et instantanément est ce qu&#x27;il le prendrait.</p><p>Mais même le meilleur hot dog au monde à la fin d&#x27;un concours de mangeur de hotdogs, il n&#x27;y a personne qui en voudra.</p><p>Donc il y a à la fois le produit et le positionnement dont je parle depuis le début.</p></div>
+              <div class="lesson-quotes"><blockquote>Il faut comprendre que le résultat rêvé, c&#x27;est toujours la raison pour laquelle quelqu&#x27;un a besoin de ton offre.</blockquote><blockquote>Parce que j&#x27;étais client de ce que je vendais, moi même, j&#x27;étais passionné par la technologie des crypto monnaie par le concept d&#x27;un mouvement digital, par la possibilité de faire de l&#x27;argent, une innovation, l&#x27;air du temps, etc, etc.</blockquote><blockquote>Là, j&#x27;ai envie de revenir sur le prix et de te parler d&#x27;argent rapidement pour délivrer le meilleur service possible.</blockquote></div>
+            </div></div>
+        </div>
+      
+    </section>
+    <section class="formation" id="business-army-copy-6b059f2a-copy-91097a59" style="--fc:#f59e0b">
+      <div class="formation-header">
+        <div class="formation-icon">👑</div>
+        <div>
+          <div class="formation-tag">Business avancé — le concept 100K</div>
+          <h2>CEO ARMY (100K CONCEPT)</h2>
+        </div>
+      </div>
+      <p class="formation-intro">La formation business principale de Billiz : techniques de développement de business avancées. 6 blocs : comprendre les mouvements d&#x27;argent, créer un concept incroyable, faire beaucoup d&#x27;argent, être un CEO inspirant, être unique, maîtriser la vente 1-1.</p>
+      <div class="formation-stats">
+        <span>7 blocs</span>
+        <span>7 leçons</span>
+        <span>733K caractères de contenu</span>
+      </div>
+      
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> INTRO</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">INTRO</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>L&#x27;objectif de ce programme, c&#x27;est que ce soit le dernier programme dont tu as besoin dans toute ta vie.</p><p>Donc je vais te donner des clés que tu vas devoir continuer à appliquer toute ta vie.</p><p>Maintenant, c&#x27;est censé être en numéro un, d&#x27;aller chercher de la profondeur et surtout de réaliser, réaliser à la fois mentalement, mais surtout réaliser physiquement, c&#x27;est à dire quand tu entends une phrase, un conseil quelconque, si tu le prends simplement comme une écoute et tu alors, ok, j&#x27;ai entendu ça, je le ferais plus tard.</p><p>Tu dois réaliser ce que t&#x27;entends trouver un moyen de le faire, de le rendre réel, c&#x27;est à dire qu&#x27;on tu entends une notion qui t&#x27;intéresse.</p></div>
+              <div class="lesson-quotes"><blockquote>C&#x27;est parce que tu vas pouvoir comprendre la différence, les subtilités d&#x27;anglais de compréhension entre quelqu&#x27;un qui a de l&#x27;argent, quelqu&#x27;un qui comprend le business et quelqu&#x27;un qui n&#x27;en a pas et l&#x27;action, évidemment, fera que ça se réalisera dans ta vie.</blockquote><blockquote>Il faut comprendre ça, c&#x27;est que l&#x27;entrepreneuriat, c&#x27;est une autre manière de voir l&#x27;argent de voir le monde.</blockquote><blockquote>Donc je vais te donner des clés que tu vas devoir continuer à appliquer toute ta vie.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Comprendre les mouvements d&#x27;argent</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Leçon 1-11</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Ok, on n&#x27;a pas mal de choses à voir puisque visiblement les gens n&#x27;ont jamais voulu faire le travail, de dire réellement ce qu&#x27;était le business sur internet.</p><p>Il y a énormément de leçons à faire puisque il y a eu un double travail qui a été le conditionnement social à l&#x27;école, etc.</p><p>Quant à l&#x27;argent, on le sait, l&#x27;objectif de l&#x27;argent, ce n&#x27;est pas de l&#x27;objectif de l&#x27;école.</p><p>C n&#x27;est pas de faire en sorte que les gens fassent de l&#x27;argent.</p></div>
+              <div class="lesson-quotes"><blockquote>Et donc l&#x27;argent que tu vas générer dans tes business, il doit rester en mouvement.</blockquote><blockquote>Est ce que cet argent serait mieux dans ma poche ou est ce que je préfère avoir en échange, ce que le gars me propose, la réponse, elle doit être évidente pour ton client, sinon n&#x27;apporte pas de valeur.</blockquote><blockquote>Et c&#x27;est comme ça que tu démarre un business et en ayant un mouvement perpétuel, ton business est lancé et tu fais de l&#x27;argent comme ça parce que tu t&#x27;es positionné au milieu d&#x27;un circuit, toi l&#x27;argent, quoi qu&#x27;il arrive, il est jamais à toi.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Créer un concept incroyable</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Leçon 12-21</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Il y a beaucoup de gens, souvent des gourous du développement personnel qui t&#x27;ont vendu l&#x27;idée d&#x27;une vie équilibrée.</p><p>Regarde si tu réfléchis bien dans l&#x27;univers, il n&#x27;existe que % par définition, 110.</p><p>Il ne peut exister que au maximum tu donc c&#x27;est à de ton énergie vitale.</p><p>Tu l&#x27;univers, il fonctionne de la même manière dont absolument tout.</p></div>
+              <div class="lesson-quotes"><blockquote>Et donc je lui pose la question, sous quel format, à ton avis, ça pourrait être le plus approprié pour proposer à tes clients déjà en premier lieu, est ce que t&#x27;as un client, un gar en tête, une personne qui pourrait en être à ce stade là, dans son business.</blockquote><blockquote>Encore une fois, elle, elle ne propose pas cette offre là, à la base, elle vient et je viens lui apporter l&#x27;idée de génie de pouvoir la proposer et la possibilité de le faire, elle pourrait le faire elle même, mais elle n&#x27;a aura pas les couilles de le faire.</blockquote><blockquote>Mais j&#x27;ai quand même envie d&#x27;apporter de la valeur au marché et de garder mon positionnement unique de mecs qui personnalise vraiment selon ton métabolisme et et ton ADN, si t&#x27;as envie.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Faire beaucoup d&#x27;argent</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Leçon 22-32</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Leçon numéro 22, qui correspond un peu à ce que je disais sur la balance, je prendre un concept qui me vient de Kevin Trudeau sur la balance de l&#x27;équilibre du travail.</p><p>Donc la balance de l&#x27;équilibre du travail, c&#x27;est une balance.</p><p>C&#x27;est une balance entre tes pensées Et Bon, je n&#x27;ai pas eu la place pour écrire bien, mais bon, c&#x27;est pas grave.</p><p>Kevin Trudeau nous dit que les pensées sur la balance de l&#x27;équilibre du travail, ça représente la grande majorité de ce qui définit le succès de quelqu&#x27;un.</p></div>
+              <div class="lesson-quotes"><blockquote>Je n&#x27;ai juste rien à vendre et des factures en retard, mais je sais toujours vendre ma compétence est toujours là la valeur ajoutée pour mon client, elle est toujours aussi réelle.</blockquote><blockquote>Ça ne me rapporte pas d&#x27;argent, mais ça améliore l&#x27;expérience client et ça améliore mon utilisation et ça me donne envie de travailler.</blockquote><blockquote>Quand t&#x27;as suffisamment d&#x27;argent pour t&#x27;intéresser à la couche deux, trois, quatre, dont on a parlé au début, qui est la satisfaction client, les retours et les niveaux de clientèle qui ont besoin de plus d&#x27;exposition à l&#x27;offre avant d&#x27;acheter.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Être un CEO Inspirant et Charismatique</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Leçon 33-41</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Tu ne te disperses pas, mais tu changes d&#x27;avis rapidement et tu assumes les conséquences.</p><p>Quand j&#x27;étais dans le marketing, il y a un moment ou un truc qui fonctionnait.</p><p>Comme je te l&#x27;ai dit, la plupart des stratégies que tentant étudia.</p><p>Moi, je n&#x27;ai pas tout seul, évidemment, c&#x27;était une organisation, mais c&#x27;est nous qui avons popularisé la plupart des stratégies de marketing moderne sur les réseaux sociaux ou sur internet de manière générale.</p></div>
+              <div class="lesson-quotes"><blockquote>Encore une fois, c&#x27;est les pauvres qui te parlent de bulles parce qu&#x27;ils ne comprennent pas que l&#x27;argent n&#x27;est jamais réel, physique ou acquis, mais toujours en développement ou plutôt en mouvement et en transition permanente.</blockquote><blockquote>Donc plus tas de distance avec ton client en terme de charisme, disons plutôt de l&#x27;endroit auquel lui il a envie d&#x27;aller au plus.</blockquote><blockquote>Au lieu de poster sur youtube, il se renseignent sur ses compétiteurs et après il revient, on a le rendez vous et me dit alors je dis à ta posté, toujours pas à la plage.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Être Unique et inimitable</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Leçon 42-47</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Donc Le positionnement, l&#x27;énergie que t&#x27;as donc, c&#x27;est à dire plutôt ta communication, le fait que tu sois un bon speaker.</p><p>Je te donne encore une fois les caractéristiques qui ont fait qui je suis, mais qui, selon moi, se retrouvent chez les grands communicants et chez les personnes qui ont beaucoup de succès.</p><p>Donc, selon moi, ce n&#x27;est pas un guide pour être moi, mais pour avoir mes résultats et mes résultats, ils existent grâce à qui je suis.</p><p>Donc je te recommande de le faire et de l&#x27;appliquer selon ta personnalité et qui tu es.</p></div>
+              <div class="lesson-quotes"><blockquote>Encore une fois, ça peut être le prix le plus élevé, mais un prix qui correspond une très bonne valeur, répondre au bon angle et que tu vises les bonnes personnes qui veulent acheter ça sont censés acheter t es sensé avoir énormément d&#x27;argent.</blockquote><blockquote>Et donc il faut que tu leur donne envie d&#x27;acquérir ce produit ou ce service en les faisant se projeter eux dans qui veulent devenir être unique.</blockquote><blockquote>Il faut que les gens, plus ils te connaissent, plus ils ont envie de de travailler avec toi, plus ils ont envie de devenir tes clients.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Vente 1-1</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Vente #1</div>
+                  <div class="lesson-badge">🎬 Vidéo</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Il y a énormément de mythe quant à la vente et de choses fausses qui sont dites et surtout qui sont pensées.</p><p>Je ne sais pas tant les gens qui qui donnent des fausses informations à ce sujet.</p><p>Là, je pense que les gens qui ne font pas d&#x27;argent, qui ont des mauvaises croyances, je pense que c&#x27;est plutôt ça le problème.</p><p>Donc on a déjà parlé du fait dans la cité armie que CT, un produit qui est excellent, une offre qui est excellente.</p></div>
+              <div class="lesson-quotes"><blockquote>Et c&#x27;est vraiment donné, peu importe ce ce que tu fais, il faut que le prix y soit donné pour l&#x27;offre, même si il est très élevé.</blockquote><blockquote>Ma en train de vendre des chaussures à balles est ce que, à ton avis, ça va être une valeur prima marque à un euro ou est ce que c&#x27;est une marque dont tu n&#x27;as jamais entendu parler.</blockquote><blockquote>Toi, tu vas devoir lécher ton truc là devant quatre zéro personn bref, ce que je veux dire toujours, tu te positionne d&#x27;une manière qui fait ressentir à ton client qu&#x27;il a beaucoup plus besoin de ton produit que ce que toi tu as besoin de son argent.</blockquote></div>
+            </div></div>
+        </div>
+      
+    </section>
+    <section class="formation" id="business-army" style="--fc:#10b981">
+      <div class="formation-header">
+        <div class="formation-icon">🎖️</div>
+        <div>
+          <div class="formation-tag">Mentorat &amp; philosophie business</div>
+          <h2>Business Army</h2>
+        </div>
+      </div>
+      <p class="formation-intro">L&#x27;Académie qui fabrique ton business. Une expérience de mentorat sur 2 mois : chapitres métaphoriques (Le Pêcheur ouvrier, La Balle rebondissante, Ordre &amp; Chaos...), missions hebdomadaires, appels privés, construction réelle du business.</p>
+      <div class="formation-stats">
+        <span>7 blocs</span>
+        <span>11 leçons</span>
+        <span>113K caractères de contenu</span>
+      </div>
+      
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Bienvenue</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Bienvenue</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Dans ta nouvelle mission de vie ici, tu vas expérimenter une toute nouvelle forme dementat et il y a des règles que tu vas devoir respecter.</p><p>Il est essentiel de prendre des notes lors de chacune des vidéos du programme.</p><p>Et pendant toutes les sessions de mentor, tes notes doivent être prises sur papier.</p><p>Alors ta heures pour te procurer un cahier neuf que tu durant tout le suivi, il symbolise la prise de décision que t&#x27;as faite de passer au niveau supérieur.</p></div>
+              <div class="lesson-quotes"><blockquote>Re dit bien sûr qui vont changer le monde puisqu&#x27;ils sont exactement la personne qu&#x27;il faut être pour le faire.</blockquote><blockquote>C&#x27;est comme les quatre saisons après l&#x27;hiver vient le printemps tous les ans depuis toujours.</blockquote><blockquote>T&#x27;es pas surpris quand l&#x27;été vient et t&#x27;es pas surpris quand l&#x27;hiver arrive non plus, alors il faut que tu devienne bon à au moins une de ces deux choses plantée au printemps ou suppliée en automne.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Chapitre 1</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 1 : Le Pêcheur ouvrier</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Chapitre : Le Pêcheur ouvrier Tu dois réserver maintenant notre prochain appel pour le 7e jour après avoir visionné cette vidéo.</p><p>Tu as une semaine entière pour réaliser ta mission avant notre appel privé.</p><p>(Réserve le avant même de commencer la mission) Mission #1 : - Met un réveil chaque jour de la semaine à la même heure où tu prendras au moins 30min de travail intense et où tu avanceras sur tes listes pour trouver un maximum de potentiels IKIGAI.</p><p>Il va également te permettre de créer des connexions neuronales de et faire de toi une machine à trouver des solutions.</p></div>
+              <div class="lesson-quotes"><blockquote>Pourtant, ils vont chercher constamment la prochaine augmentation, le travail qui les payera le mieux, la meilleure idée de business possible, l&#x27;argent facile avec un investissement miracle ou un gros coup de chance au jeu, y mise leur vie sur ça.</blockquote><blockquote>On sait maintenant qu&#x27;il faut attraper la vie par les cornes et la diriger là où on veut qu&#x27;elle aille.</blockquote><blockquote>Maintenant, ça ne veut pas dire qu&#x27;on ne va pas faire de l&#x27;argent, mais tu dois rec liber ton esprit en plus de ça, même quand tu regardes les gens qui font des vidéos sur youtube avec des montres à des prix incroyables en diamants, etc.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Chapitre 2</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 2 - Leçon 1 : La Balle rebondissante</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Chapitre - Leçon : La Balle rebondissante Réserve l&#x27;appel #2 de tel sorte à ce que l&#x27;on soit jours après le précédent.</p><p>Tu as une semaine entière pour réaliser ta mission avant notre appel privé.</p><p>(Réserve le avant même de commencer la mission) Mission #2 : - Fais une liste de qui sont tes coneurrents, trouve du contenu sur eux et notes un rapport de leurs erreurs/réussites.</p><p>- Fais une liste de ce qui pourrait être mieux ou différemment fait de ce qu&#x27;ils font.</p></div>
+              <div class="lesson-quotes"><blockquote>Si tu passais ce temps-là à écouter du contenu uniquement dans le but d&#x27;améliorer ton business, parle plus de regarder, démontrer, etc.</blockquote><blockquote>Ce que t&#x27;as toujours appelé l&#x27;échec ne devient définitif que pour une cible qui reste immobile.</blockquote><blockquote>S&#x27;il a été défini dans le hik kaï par définition, y a de la réussite à tirer de ton business pour revenir à l&#x27;argent y a plus d&#x27;argent.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Chapitre 3</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 3 - Leçon 1 : La concentration</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>La semaine dernière t&#x27;a vu une voiture rouge aussi, n&#x27;est-ce pas?</p><p>Maintenant, si la semaine dernière je t&#x27;avais dit dans la semaine qui arrive, je vais te payer 5 euros à chaque voiture rouge.</p><p>En fait, quand tu traverses la vie sans aucune conscience, sans porter ton attention, les opportunités, elles passent toutes devant toi et tu les vois même pas partout où t&#x27;es.</p><p>Il peut y avoir une opportunité, mais il faut que tu portes attention en anglais, on utilise le terme payer attention en français, on dit prêter attention ou donner son attention.</p></div>
+              <div class="lesson-quotes"><blockquote>Comment avoir un corps léger pour avoir un esprit léger et donc beaucoup plus d&#x27;énergie pour mettre en mouvement ta vie.</blockquote><blockquote>En fait, quand tu traverses la vie sans aucune conscience, sans porter ton attention, les opportunités, elles passent toutes devant toi et tu les vois même pas partout où t&#x27;es.</blockquote><blockquote>Il peut y avoir une opportunité, mais il faut que tu portes attention en anglais, on utilise le terme payer attention en français, on dit prêter attention ou donner son attention.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 3 - Leçon 2 : Le Poids du Vent</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Les choses les plus légères sont celles qui flotteraient emportées par le poids du vent.</p><p>Ainsi, y a deux moyens de voler la légèreté de la masse et la vitesse.</p><p>L&#x27;objectif de ce programme, c&#x27;est de d&#x27;emmener vers des endroits qu&#x27;aucun autre être humain ne peut explorer, cloué au sol par sa propre lourdeur.</p><p>Quand je parle de légèreté de masse, je parle pas de frivolité de changer d&#x27;avis quand les choses deviennent difficiles de quitter ton business, quand ça devient lourd, non?</p></div>
+              <div class="lesson-quotes"><blockquote>Quand je parle de légèreté de masse, je parle pas de frivolité de changer d&#x27;avis quand les choses deviennent difficiles de quitter ton business, quand ça devient lourd, non?</blockquote><blockquote>Encore une fois, ne te contente pas de recréer un produit ou un service à la moindre contrariété, mais n&#x27;hésite pas à faire évoluer ton offre à récolter des avis auprès de tes clients.</blockquote><blockquote>Et il a toujours du stock vu le nombre de livres qu&#x27;il a à disposition est possiblement un meilleur prix que toi.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 3 - Leçon 3 : Espace Temps</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Chapitre - Leçon : Espace Temps Réserve l&#x27;appel #3 de tel sorte à ce que l&#x27;on soit entre et jours après le précédent.</p><p>Tu as deux semaines pour réaliser ta mission avant notre appel privé.</p><p>(Réserve le avant même de commencer la mission) Mission #3 : - Faire tes premiers clients avec le produit / service que tu as entre les mains.</p><p>Jumeau aujourd&#x27;hui, tu savais pas parce que super jeune, il a été mis dans un vaisseau spatial qui se déplaçait à une grande vitesse proche de la vitesse de la lumière et à la naissance.</p></div>
+              <div class="lesson-quotes"><blockquote>(Réserve le avant même de commencer la mission) Mission #3 : - Faire tes premiers clients avec le produit / service que tu as entre les mains.</blockquote><blockquote>Eh ouais, tu peux pas toujours juste faire un bon produit et tu deviens millionnaire, ça ne suffit pas.</blockquote><blockquote>Quand j&#x27;aurai fait des milliards, on s&#x27;en fout de ça, que ce soit en vendant à un membre de ta famille ou à un ami ou peu importe, il faut que t&#x27;es un premier client.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> Préparation 2ème mois</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Début mois 2</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Vient de finir le premier mois de la construction de ton business.</p><p>C&#x27;est probablement passé assez vite si t&#x27;es passé à l&#x27;action.</p><p>Et je te l&#x27;ai dit, cette formation est construite sur le modèle des formations réservée aux élites.</p><p>Autrement dit, si t&#x27;es arrivé jusqu&#x27;ici la connaissance que tu vas recevoir durant le deuxième mois, ça va être un autre niveau.</p></div>
+              <div class="lesson-quotes"><blockquote>Maintenant que t&#x27;as défini ton business durant le premier mois et que tu sais que c&#x27;est quelque chose qui pourrait t&#x27;amener avec confiance en direction de ton HK, je vais te montrer comment réellement passer au niveau supérieur.</blockquote><blockquote>Si tu croyais que c&#x27;était profond, t&#x27;es pas prêt pour la suite, mais il fallait, il fallait établir les bases pour être certain que t&#x27;ai, la profondeur d&#x27;esprit de comprendre que le business c&#x27;est pas juste achète ça avant ça, ça peut l&#x27;être.</blockquote><blockquote>Et là, tu ne peux pas dire que je t&#x27;en donne pas la raison pour laquelle les personnes les plus riches du monde le sont.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Chapitre 4</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 4 - Leçon 1 : Ordre &amp; Chaos</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>T expérimente une nouvelle forme de réalité et il est important que t&#x27;en comprenne les codes.</p><p>Comme je l&#x27;ai dit là, on va vraiment passer au niveau supérieur.</p><p>Selon le docteur Jordan Peterson, reprenant la philosophie du nin et du y a un équilibre permanent entre l&#x27;ordre et le chaos dans nos vies.</p><p>Avant toute chose, on va définir ce que c&#x27;est que l&#x27;ordre et le chaos, parce que on pourrait se dire que l&#x27;ordre, c&#x27;est plutôt quelque chose de positif et que le chaos, ça veut dire l&#x27;anarchie, mais notre langue latine nous donne une vision erronée de ce que le docteur Peterson entend par ces termes.</p></div>
+              <div class="lesson-quotes"><blockquote>Parce qu&#x27;un homme dont la vie n&#x27;est que chaos finira aussi par perdre pied en fait du coup, quel modèle te semble plus sain?</blockquote><blockquote>Tu vas t&#x27;entendras jamais le bruit du chaos du monde extérieur, du trafic ou d&#x27;un enfant qui crie n&#x27;en on veut pas de ça en veut du calme pour créer ton propre ordre.</blockquote><blockquote>T expérimente une nouvelle forme de réalité et il est important que t&#x27;en comprenne les codes.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 4 - Leçon 2 : Les Bruits du Monde</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Chapitre - Leçon : Les Bruits du Monde Réserve l&#x27;appel #4 de tel sorte à ce que l&#x27;on soit entre et jours après le début du programme.</p><p>Tu as deux semaines pour réaliser ta mission avant notre appel privé.</p><p>(Réserve le avant même de commencer la mission) Mission #4 : - Avoir au moins ami qui intègre la Business Army.</p><p>Si vous êtes plusieurs, créer un groupe de discussion sur n&#x27;importe quel réseau social qui vous servira de Mastermind où vous échangerez sur vos business et vos résultats.</p></div>
+              <div class="lesson-quotes"><blockquote>Si vous êtes plusieurs, créer un groupe de discussion sur n&#x27;importe quel réseau social qui vous servira de Mastermind où vous échangerez sur vos business et vos résultats.</blockquote><blockquote>Cette personne doit être d&#x27;un certain niveau, sors de ta zone de confort et profites en pour rencontrer quelqu&#x27;un qui a un niveau de revenu et de réussite très élevé pour augmenter tes standards.</blockquote><blockquote>Mais tu pourras l&#x27;échanger que d&#x27;une seule manière, en montrant l&#x27;exemple, tu dois être le changement que tu veux voir dans le monde.</blockquote></div>
+            </div></div>
+        </div>
+        <div class="module">
+          <div class="module-title"><span class="module-icon">📁</span> ➯ Chapitre 5</div>
+          <div class="lessons">
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 5 - Leçon 1 : Être exceptionnel</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Chapitre - Leçon : Être exceptionnel Tu as jours à partir du jour d&#x27;accès à ce chapitre pour réserver ton 5e appel privé.</p><p>(Tu peux le prendre quand tu veux avant le 60e jour) Mission #5 : - Faire une liste complète concernant l&#x27;évolution de ton business depuis le départ, où tu étais en démarrant ce programme et où tu en es maintenant, aussi bien mentalement que dans les résultats.</p><p>- Noter toutes les questions que tu peux avoir quant à l&#x27;avenir de ton business, dans l&#x27;appel #5, on parlera de l&#x27;avenir et de comment tu vas passer au niveau supérieur.</p><p>Quatre étapes qui te permettent de débloquer n&#x27;importe quelle compétence.</p></div>
+              <div class="lesson-quotes"><blockquote>Chapitre - Leçon : Être exceptionnel Tu as jours à partir du jour d&#x27;accès à ce chapitre pour réserver ton 5e appel privé.</blockquote><blockquote>J&#x27;ai pas dit naïf, pas surexcité a changé de business tout le temps pour avoir des pics de dopamine, etc.</blockquote><blockquote>Si t&#x27;as jamais lu les méditations métaphysiques de Descartes, c&#x27;est logique.</blockquote></div>
+            </div>
+            <div class="lesson">
+              <div class="lesson-head">
+                <span class="lesson-num"></span>
+                <div>
+                  <div class="lesson-title">Chapitre 5 - Leçon 2 : La Flamme (Final)</div>
+                  <div class="lesson-badge">🎬 Vidéo · 📄 Texte</div>
+                </div>
+              </div>
+              <div class="lesson-desc"><p>Je vous ai préparé plusieurs choses que j&#x27;ai notées et là on va rentrer beaucoup plus sur l&#x27;aspect direct des choses.</p><p>J&#x27;ai choisi d&#x27;aborder un angle beaucoup plus profond parce que pour moi, ça paraissait important d&#x27;amener ce que personne n&#x27;amène sur internet.</p><p>Et c&#x27;est ce qu&#x27;on cherche à faire dans la business Army a vraiment passé les choses au niveau supérieur à sortir du niveau superficiel.</p><p>D&#x27;ailleurs, c&#x27;est ce qu&#x27;on a abordé de la toute première vidéo.</p></div>
+              <div class="lesson-quotes"><blockquote>Le plus gros changement dans ta vie m&#x27;est ta avis peut que changer si tu prends des décisions différentes avec de l&#x27;enthousiasme et de l&#x27;assurance, ça ne peut que changer puisque tu prends un chemin que tu n&#x27;avais jamais pris auparavant.</blockquote><blockquote>Je pense que tu l&#x27;as vu dans les mentor à on onan l&#x27;apport que ça t&#x27;a amené dans ta vie de côtoyer une personne qui sait ce dont elle parle, spécialement si t&#x27;avais jamais fait business auparavant, c&#x27;est certainement encore plus choquant.</blockquote><blockquote>Et il en quatre jours, c&#x27;est qu&#x27;en fait le business est juste pour s&#x27;amuser ou d&#x27;un moment, tu dis juste quel est le truc le plus court et drôle que je vais pouvoir faire.</blockquote></div>
+            </div></div>
+        </div>
+      
+    </section>
+</div>
+
+<footer>
+  <p>Analyse des formations de Billiz — document de référence interne.</p>
+  <p>© 2026 — Contenu basé sur les formations payantes de Billiz (Systeme.io).</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll('section.formation');
+const links = document.querySelectorAll('nav.toc a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`nav.toc a[href="#${entry.target.id}"]`);
+      if (link) link.classList.add('active');
+    }
+  });
+}, { rootMargin: '-100px 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>
